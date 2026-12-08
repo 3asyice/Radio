@@ -528,6 +528,10 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 03:20
 // 21:50
 { nome: "Linkin Park - Over Each Other", arquivo: "assets/19h/OverEachOther_LinkinPark.mp3", inicio: 19, minuto: 21, segundo: 50, fim: 20 },
+// 21:50
+// 02:27
+// 24:17
+{ nome: "Pink Floyd - Time", arquivo: "assets/19h/Pink_Floyd_Time.mp3", inicio: 19, minuto: 24, segundo: 17, fim: 20 },
 
 
 
