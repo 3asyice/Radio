@@ -507,6 +507,11 @@ const ENGINES = {
     build: q => `https://www.google.com/search?q=${encodeURIComponent(q)}`
   },
 
+pdf: {
+  label: "Pdf",
+  build: q => `https://z-library.biz/s/${encodeURIComponent(q)}?`
+},
+
   books: {
     label: "Livros",
     build: q => `https://www.google.com/search?q=${encodeURIComponent(q)}&udm=36`
@@ -579,6 +584,7 @@ const ORDER = [
   "news",
   "forums",
   "ai",
+  "pdf",
   "all",
   "books",
   "archive",
@@ -594,7 +600,7 @@ const ORDER = [
 ];
 
 const STORAGE_KEY = "pesquisa_inteligente_historico";
-const MAX_HISTORY = 100;
+const MAX_HISTORY = 10000;
 
 const input = document.getElementById("searchInput");
 const filters = document.getElementById("filters");
