@@ -535,7 +535,7 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 24:17
 // 06:56
 // 31:13
-{ nome: "t.A.T.u. - All the Things She Said (FLAC)", arquivo: "assets/19h/tAtu_AlltheThingsSheSaid m.mp3", inicio: 19, minuto: 31, segundo: 13, fim: 20 },
+{ nome: "t.A.T.u. - All the Things She Said (FLAC) + Eu Te Amo Gabriel S.❤️", arquivo: "assets/19h/tAtu_AlltheThingsSheSaid m.mp3", inicio: 19, minuto: 31, segundo: 13, fim: 20 },
 
 
 
