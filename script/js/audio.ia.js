@@ -540,8 +540,12 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 03:34
 // 34:47
 { nome: "Belchior - Alucinação", arquivo: "assets/19h/Alucinacao.mp3", inicio: 19, minuto: 34, segundo: 47, fim: 20 },
+// 34:47
+// 05:00
+// 39:47
+{ nome: "Erasmo Carlos - É Preciso Dar um Jeito, Meu Amigo (Carlos, Erasmo)", arquivo: "assets/19h/ÉPrecisoDarumJeitoMeuAmigo.mp3", inicio: 19, minuto: 39, segundo: 47, fim: 20 },
  
-
+ 
 
 
 
