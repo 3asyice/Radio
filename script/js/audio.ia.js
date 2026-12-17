@@ -544,7 +544,10 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 05:00
 // 39:47
 { nome: "Erasmo Carlos - É Preciso Dar um Jeito, Meu Amigo (Carlos, Erasmo)", arquivo: "assets/19h/ÉPrecisoDarumJeitoMeuAmigo.mp3", inicio: 19, minuto: 39, segundo: 47, fim: 20 },
- 
+// 39:47
+// 03:47
+// 43:34
+{ nome: "Cazuza - O Tempo Não Pára", arquivo: "assets/19h/OTempoNaoPara.mp3", inicio: 19, minuto: 43, segundo: 34, fim: 20 },
  
 
 
