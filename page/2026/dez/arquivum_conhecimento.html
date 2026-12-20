@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ead9b5">
+<title>ARQUIVUM — Arquivo do Conhecimento</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+:root{--paper:#ead9b5;--paper2:#f3e8ce;--ink:#30251b;--muted:#79664d;--red:#873d2e;--gold:#a47b3f;--line:rgba(74,52,30,.27);--shadow:rgba(48,31,15,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.65;background:#b9a17a url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+button,input{font:inherit}
+a{color:inherit}
+.shell{max-width:1440px;margin:26px auto;padding:0 22px}
+.parchment{position:relative;min-height:calc(100vh - 52px);background:var(--paper);border:1px solid #8e7651;box-shadow:0 12px 45px var(--shadow),inset 0 0 75px rgba(113,76,34,.12);overflow:hidden}
+.parchment:before,.parchment:after{content:"";position:absolute;pointer-events:none;inset:12px;border:1px solid rgba(111,77,39,.25);z-index:1}
+.masthead{position:relative;text-align:center;padding:38px 30px 28px;border-bottom:3px double var(--line);background:linear-gradient(180deg,rgba(255,248,226,.45),transparent)}
+.kicker{font:11px 'Cinzel',serif;letter-spacing:4px;text-transform:uppercase;color:var(--red)}
+.brand{font:clamp(35px,6vw,68px) 'IM Fell English',serif;letter-spacing:5px;margin:3px 0 0;color:#382719}
+.brand-sub{font:italic 17px 'IM Fell English',serif;color:var(--muted);margin:0}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin:12px auto 0;max-width:420px}
+.rule:before,.rule:after{content:"";height:1px;background:var(--gold);flex:1}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr)}
+.sidebar{padding:26px 22px 45px;border-right:1px solid var(--line);background:rgba(128,91,45,.055);position:relative;z-index:2}
+.side-title{font:12px 'Cinzel',serif;letter-spacing:2px;color:var(--red);margin:0 0 14px}
+.search{width:100%;padding:11px 12px;border:1px solid #a68e68;background:rgba(255,250,235,.5);color:var(--ink);outline:none;margin-bottom:22px}
+.search:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(135,61,46,.12)}
+.nav-group{margin:0 0 24px}
+.nav-link{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:7px 9px;margin:2px 0;border-left:2px solid transparent;font-size:16px;color:#594832;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(135,61,46,.08);border-left-color:var(--red);color:var(--red)}
+.nav-link small{font:10px 'Cinzel',serif;color:#9a805a}
+.sidebar-note{margin-top:30px;padding:14px;border:1px solid var(--line);font:italic 15px 'IM Fell English',serif;color:var(--muted);background:rgba(255,250,235,.25)}
+main{min-width:0;padding:34px clamp(20px,5vw,72px) 70px;position:relative;z-index:2}
+.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:26px;font:10px 'Cinzel',serif;letter-spacing:1.5px;color:var(--muted)}
+.toolbar button{border:1px solid var(--gold);background:transparent;color:var(--red);padding:6px 10px;cursor:pointer;font:10px 'Cinzel',serif}
+.toolbar button:hover{background:var(--red);color:var(--paper2)}
+.hero{padding:20px 0 35px;text-align:center}
+.ornament{font-size:26px;color:var(--gold);letter-spacing:12px}
+.hero h1{font:clamp(28px,4vw,48px) 'IM Fell English',serif;margin:8px 0;color:#382719}
+.hero p{max-width:720px;margin:0 auto;color:#67543d;font-size:20px}
+.hero-stamp{display:inline-block;margin-top:22px;border:1px solid var(--red);padding:5px 13px;color:var(--red);font:10px 'Cinzel',serif;letter-spacing:2px;transform:rotate(-2deg)}
+.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:28px 0 46px}
+.index-card{display:grid;grid-template-columns:88px 1fr;gap:15px;align-items:center;padding:17px;border:1px solid var(--line);background:rgba(255,248,228,.32);text-decoration:none;transition:.2s}
+.index-card:hover{transform:translateY(-3px);box-shadow:0 7px 17px var(--shadow);border-color:var(--gold)}
+.index-card .seal{width:78px;height:78px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--red);font:26px 'IM Fell English',serif;background:radial-gradient(circle,rgba(255,255,255,.3),transparent)}
+.index-card strong{display:block;font:17px 'Cinzel',serif;color:#442e1d}
+.index-card span{font-size:15px;color:var(--muted)}
+.chapter{padding:38px 0 48px;border-top:3px double var(--line);scroll-margin-top:80px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.chapter-no{font:12px 'Cinzel',serif;color:var(--red);border:1px solid var(--red);padding:7px 9px;white-space:nowrap}
+.chapter h2{font:clamp(27px,4vw,39px) 'IM Fell English',serif;margin:0;line-height:1.1;color:#382719}
+.subtitle{font-style:italic;color:var(--muted);margin:5px 0 0;font-size:17px}
+h3{font:20px 'Cinzel',serif;color:#613b28;margin:28px 0 9px}
+p{margin:10px 0}
+.lead{font-size:21px;color:#4c3928}
+.definition{padding:16px 19px;border-left:4px solid var(--red);background:rgba(135,61,46,.07);margin:22px 0}
+.definition strong{font:11px 'Cinzel',serif;letter-spacing:1.5px;color:var(--red);display:block;margin-bottom:5px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.term-list{margin:8px 0;padding-left:22px}
+.term-list li{padding:3px 0}
+.term-list b{color:#5b3926}
+.figure{margin:24px 0;padding:15px;border:1px solid var(--line);background:rgba(255,249,231,.48);text-align:center}
+.figure svg{width:100%;max-width:650px;height:auto;display:block;margin:auto}
+.figure figcaption{font:italic 15px 'IM Fell English',serif;color:var(--muted);margin-top:10px}
+.article{margin-top:18px}
+.formula{font:22px 'IM Fell English',serif;text-align:center;padding:17px;background:rgba(164,123,63,.1);border:1px dashed var(--gold);margin:17px 0;color:#563722}
+.note{font-size:16px;color:var(--muted);font-style:italic}
+.reading{border:1px solid var(--line);padding:16px 19px;margin:20px 0;background:rgba(255,248,228,.25)}
+.reading summary{cursor:pointer;font:13px 'Cinzel',serif;color:var(--red);letter-spacing:1px}
+.reading p{margin-bottom:0}
+.tag{display:inline-block;font:10px 'Cinzel',serif;letter-spacing:1px;color:var(--red);border:1px solid var(--line);padding:3px 7px;margin:3px}
+.footer{border-top:3px double var(--line);padding:25px;text-align:center;color:var(--muted);font:11px 'Cinzel',serif;letter-spacing:1px}
+.backtop{position:fixed;right:22px;bottom:20px;background:#563722;color:var(--paper2);border:1px solid var(--gold);padding:10px 13px;cursor:pointer;z-index:5;box-shadow:0 3px 12px var(--shadow)}
+.empty{display:none;color:var(--red);font-style:italic;padding:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:18px 22px}.sidebar .nav-group{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}.side-title{width:100%}.nav-link{padding:5px 8px}.sidebar-note{display:none}.index-grid{grid-template-columns:1fr}main{padding:25px 22px 55px}}
+@media(max-width:560px){.shell{padding:0;margin:0}.parchment{min-height:100vh}.masthead{padding:28px 16px 20px}.brand{letter-spacing:2px}.layout{display:block}.sidebar{padding:15px}.sidebar .search{margin-bottom:12px}.nav-link{font-size:14px}.toolbar{font-size:9px;flex-wrap:wrap}.columns{grid-template-columns:1fr}.chapter-head{gap:10px}.chapter-no{font-size:10px}.hero p{font-size:18px}.index-card{grid-template-columns:65px 1fr;padding:12px}.index-card .seal{width:58px;height:58px}.backtop{right:12px;bottom:12px}}
+@media print{body{background:white}.shell{margin:0;padding:0}.parchment{box-shadow:none;border:0}.sidebar,.toolbar button,.backtop{display:none}.layout{display:block}main{padding:15px}.chapter{break-inside:avoid}.reading{display:none}.parchment:before,.parchment:after{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="parchment" id="top">
+<header class="masthead">
+<div class="kicker">Bibliotheca Scientiae · Fundação do Conhecimento</div>
+<div class="brand">ARQUIVUM</div>
+<p class="brand-sub">Um atlas ilustrado das ideias que explicam o universo</p>
+<div class="rule">✦ ❧ ✦</div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-title">ÍNDICE DO ARQUIVO</p>
+<input class="search" id="search" type="search" placeholder="⌕ Buscar neste arquivo..." aria-label="Buscar assunto">
+<nav class="nav-group" aria-label="Navegação principal">
+<a class="nav-link active" href="#inicio"><small>00</small> Apresentação</a>
+<a class="nav-link" href="#materia-escura"><small>01</small> Matéria escura</a>
+<a class="nav-link" href="#superposicao"><small>02</small> Superposição quântica</a>
+<a class="nav-link" href="#newton"><small>03</small> Leis de Newton</a>
+<a class="nav-link" href="#terceira-lei"><small>04</small> Terceira lei</a>
+<a class="nav-link" href="#teoria-tudo"><small>05</small> Teoria de Tudo</a>
+<a class="nav-link" href="#glossario"><small>06</small> Glossário</a>
+<a class="nav-link" href="#referencias"><small>07</small> Leituras e referências</a>
+</nav>
+<div class="sidebar-note">“O universo não tem obrigação de fazer sentido para nós. Cabe à curiosidade investigar suas leis.”<br><br>— Nota do arquivista</div>
+</aside>
+<main>
+<div class="toolbar"><span>COLEÇÃO I · FÍSICA E COSMOLOGIA</span><span>EDIÇÃO DIGITAL · 2026</span><button onclick="window.print()">IMPRIMIR / SALVAR PDF</button></div>
+<section class="hero" id="inicio">
+<div class="ornament">☼ ✧ ☾</div>
+<h1>As leis ocultas da natureza</h1>
+<p>Uma jornada por conceitos fundamentais da física: da matéria invisível que influencia galáxias ao estranho comportamento do mundo quântico, das leis do movimento à busca por uma descrição unificada do cosmos.</p>
+<div class="hero-stamp">ARQUIVO DE ESTUDO · ACESSO PÚBLICO</div>
+</section>
+<div class="index-grid">
+<a class="index-card" href="#materia-escura"><div class="seal">✧</div><div><strong>Matéria escura</strong><span>A massa invisível que molda estruturas cósmicas.</span></div></a>
+<a class="index-card" href="#superposicao"><div class="seal">Ψ</div><div><strong>Superposição quântica</strong><span>Quando possibilidades coexistem na descrição de um sistema.</span></div></a>
+<a class="index-card" href="#newton"><div class="seal">F = ma</div><div><strong>Leis de Newton</strong><span>Os princípios clássicos do movimento.</span></div></a>
+<a class="index-card" href="#terceira-lei"><div class="seal">↔</div><div><strong>Ação e reação</strong><span>Forças surgem em pares entre corpos que interagem.</span></div></a>
+<a class="index-card" href="#teoria-tudo"><div class="seal">∞</div><div><strong>Teoria de Tudo</strong><span>O sonho de uma descrição física unificada.</span></div></a>
+</div>
+
+<section class="chapter searchable" id="materia-escura" data-search="matéria escura gravidade galáxia cosmologia matéria invisível">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 01</span><div><h2>Matéria escura</h2><p class="subtitle">A presença invisível que denuncia sua existência pela gravidade</p></div></div>
+<p class="lead">Grande parte da matéria do universo parece não emitir, absorver ou refletir luz de maneira detectável. Ainda assim, seus efeitos gravitacionais podem ser observados em galáxias, aglomerados de galáxias e na evolução do universo.</p>
+<div class="definition"><strong>DEFINIÇÃO</strong>Matéria escura é o nome dado a uma forma de matéria cuja presença é inferida principalmente por seus efeitos gravitacionais. Sua composição fundamental ainda não foi identificada.</div>
+<h3>O que significa o termo?</h3>
+<p><b>Matéria</b> é aquilo que possui massa e participa das interações físicas. <b>Escura</b>, neste contexto, não significa necessariamente preta: indica que ela não é observada diretamente pela luz como a matéria comum. O termo descreve nossa limitação de observação, não uma cor ou aparência conhecida.</p>
+<div class="figure">
+<svg viewBox="0 0 680 330" role="img" aria-label="Ilustração conceitual de uma galáxia envolvida por um halo de matéria escura">
+<defs><radialGradient id="gal"><stop stop-color="#fff2bd"/><stop offset=".18" stop-color="#d7a65d"/><stop offset=".55" stop-color="#9a6543" stop-opacity=".65"/><stop offset="1" stop-color="#9a6543" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop stop-color="#8e6b9c" stop-opacity=".05"/><stop offset=".7" stop-color="#75618c" stop-opacity=".23"/><stop offset="1" stop-color="#75618c" stop-opacity=".03"/></radialGradient></defs>
+<rect width="680" height="330" fill="#29251f" rx="4"/>
+<ellipse cx="340" cy="165" rx="260" ry="135" fill="url(#halo)" stroke="#b9a0bd" stroke-dasharray="5 7" opacity=".9"/>
+<ellipse cx="340" cy="165" rx="190" ry="68" fill="none" stroke="#d2ad75" stroke-width="2" opacity=".65" transform="rotate(-18 340 165)"/>
+<ellipse cx="340" cy="165" rx="150" ry="45" fill="none" stroke="#d2ad75" stroke-width="1.5" opacity=".55" transform="rotate(22 340 165)"/>
+<circle cx="340" cy="165" r="92" fill="url(#gal)"/>
+<g fill="#f8e7b7"><circle cx="180" cy="82" r="2"/><circle cx="495" cy="90" r="2"/><circle cx="530" cy="228" r="1.8"/><circle cx="130" cy="225" r="1.5"/><circle cx="410" cy="48" r="1.5"/><circle cx="265" cy="270" r="2"/><circle cx="580" cy="155" r="1.5"/></g>
+<g stroke="#e6d2a9" fill="none" stroke-width="1"><path d="M500 80 L570 42 L630 42"/><path d="M410 165 L520 290 L630 290"/></g>
+<g fill="#f0dfbf" font-family="Georgia" font-size="13"><text x="500" y="30">Halo inferido</text><text x="500" y="309">Galáxia visível</text><text x="25" y="310" fill="#c2b0c5">Representação conceitual — não está em escala.</text></g>
+</svg>
+<figcaption>Representação artística: a galáxia luminosa aparece envolvida por um halo hipotético de matéria escura. A distribuição real é estudada por seus efeitos gravitacionais.</figcaption>
+</div>
+<h3>Como sabemos que ela pode existir?</h3>
+<p>Um dos indícios vem da rotação das galáxias. Ao medir a velocidade de estrelas e gás em diferentes distâncias do centro galáctico, astrônomos encontram movimentos que não são explicados apenas pela matéria luminosa observada. Uma quantidade adicional de massa, distribuída ao redor da galáxia, ajuda a explicar essas velocidades.</p>
+<p>Outro indício é a <b>lente gravitacional</b>: a gravidade de uma concentração de massa curva a trajetória da luz que passa por ela. Ao comparar a distorção observada com a matéria visível, pesquisadores inferem que existe mais massa do que aquela que os telescópios mostram diretamente.</p>
+<h3>O que sabemos — e o que ainda não sabemos</h3>
+<div class="columns"><div><h3>Indícios observacionais</h3><ul class="term-list"><li>Curvas de rotação de galáxias.</li><li>Lentes gravitacionais.</li><li>Movimentos em aglomerados de galáxias.</li><li>Padrões da radiação cósmica de fundo e formação de estruturas.</li></ul></div><div><h3>Perguntas em aberto</h3><ul class="term-list"><li>Qual partícula, se alguma, compõe a matéria escura?</li><li>Ela interage consigo mesma além da gravidade?</li><li>Como detectá-la diretamente?</li><li>Existem modelos alternativos que expliquem parte dos dados?</li></ul></div></div>
+<div class="article"><h3>Artigo · A matéria que não vemos</h3><p>A matéria escura é uma das grandes questões da cosmologia contemporânea. No modelo cosmológico padrão, ela é essencial para explicar como pequenas irregularidades iniciais cresceram e deram origem a galáxias e aglomerados. Ela não deve ser confundida com energia escura: a primeira é associada a massa e atração gravitacional; a segunda é o nome dado ao fenômeno responsável pela expansão acelerada do universo em grande escala.</p><p>Existem candidatos teóricos, como partículas ainda não detectadas, mas nenhum foi confirmado como a composição da matéria escura. Por isso, a atitude científica correta é separar evidência gravitacional robusta de hipóteses sobre sua natureza microscópica.</p></div>
+<div class="reading"><details><summary>VER NOTA DE ESTUDO</summary><p><b>Ideia-chave:</b> não observamos a matéria escura como observamos uma estrela. Inferimos sua presença pelo comportamento gravitacional de sistemas astronômicos. A evidência para massa adicional é forte; sua identidade física continua em investigação.</p></details></div>
+<span class="tag">COSMOLOGIA</span><span class="tag">GRAVITAÇÃO</span><span class="tag">ASTROFÍSICA</span>
+</section>
+
+<section class="chapter searchable" id="superposicao" data-search="superposição superposicao quântica quantum estado função de onda medição">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 02</span><div><h2>Superposição quântica</h2><p class="subtitle">Um sistema quântico pode ser descrito por uma combinação de estados possíveis</p></div></div>
+<p class="lead">Na mecânica quântica, um sistema pode estar em um estado que combina diferentes possibilidades. Antes de uma medição, a teoria representa essas possibilidades por amplitudes que podem interferir entre si.</p>
+<div class="definition"><strong>DEFINIÇÃO</strong>Superposição é o princípio matemático segundo o qual estados quânticos podem ser combinados para formar outro estado permitido. Ela não significa simplesmente que um objeto clássico está escondido em dois lugares ao mesmo tempo.</div>
+<h3>Termos essenciais</h3>
+<ul class="term-list"><li><b>Estado quântico:</b> descrição matemática das propriedades possíveis de um sistema.</li><li><b>Função de onda:</b> representação do estado, frequentemente simbolizada pela letra grega ψ (psi).</li><li><b>Amplitude:</b> número associado a uma possibilidade; seu módulo ao quadrado está ligado à probabilidade de um resultado.</li><li><b>Medição:</b> interação experimental que produz um resultado observável.</li><li><b>Interferência:</b> combinação de amplitudes que pode reforçar ou reduzir probabilidades.</li></ul>
+<div class="figure">
+<svg viewBox="0 0 680 300" role="img" aria-label="Diagrama conceitual de dois caminhos quânticos que se recombinam">
+<rect width="680" height="300" fill="#29251f" rx="4"/>
+<g stroke="#e9d4a8" stroke-width="2" fill="none"><path d="M50 150 H170"/><path d="M170 150 C235 150 230 70 310 70 H440"/><path d="M170 150 C235 150 230 230 310 230 H440"/><path d="M440 70 C510 70 505 150 565 150 H630"/><path d="M440 230 C510 230 505 150 565 150"/></g>
+<g fill="#d9b879" stroke="#f0dfbf"><circle cx="170" cy="150" r="7"/><circle cx="440" cy="70" r="6"/><circle cx="440" cy="230" r="6"/><circle cx="565" cy="150" r="7"/></g>
+<g fill="#f3e5c8" font-family="Georgia" font-size="15"><text x="35" y="130">Preparação</text><text x="255" y="43">Possibilidade A</text><text x="255" y="267">Possibilidade B</text><text x="530" y="125">Interferência</text><text x="585" y="180">Resultado</text></g>
+<g fill="#d3bd91" font-family="Georgia" font-size="12"><text x="20" y="286">Esquema didático: caminhos ilustram amplitudes, não trajetórias clássicas observadas.</text></g>
+</svg>
+<figcaption>Diagrama simplificado inspirado em experimentos de interferência: amplitudes associadas a alternativas podem se recombinar.</figcaption>
+</div>
+<h3>O experimento das duas fendas</h3>
+<p>Quando partículas como elétrons são enviadas uma a uma em direção a uma barreira com duas fendas, o padrão acumulado pode revelar interferência. A descrição quântica considera uma superposição de alternativas associadas aos caminhos. Se o experimento é organizado para obter informação sobre por qual fenda a partícula passou, a interferência pode desaparecer ou ser reduzida, dependendo da interação e da informação disponível.</p>
+<p>Esse resultado não exige imaginar uma pequena bolinha consciente escolhendo caminhos. Ele mostra que a descrição quântica não funciona como a intuição cotidiana sobre objetos macroscópicos.</p>
+<div class="formula">|ψ⟩ = α|A⟩ + β|B⟩</div>
+<p class="note">Leitura: o estado ψ é uma combinação dos estados A e B. α e β são amplitudes complexas; para dois resultados mutuamente exclusivos e uma descrição normalizada, |α|² + |β|² = 1.</p>
+<h3>Artigo · O que acontece quando medimos?</h3>
+<p>A evolução de um sistema quântico isolado é descrita por equações que preservam a superposição. Na medição, porém, obtemos um resultado específico. A forma de relacionar o estado anterior às probabilidades dos resultados é dada pela regra de Born. O que exatamente constitui uma medição e como entender a transição entre o mundo quântico e o clássico são temas ligados ao chamado problema da medição, debatido em diferentes interpretações da mecânica quântica.</p>
+<p>Superposição é usada em tecnologias como interferômetros e está na base conceitual da computação quântica. Um qubit pode ser preparado em uma combinação de estados 0 e 1, mas isso não significa que um computador quântico simplesmente testa todas as respostas e entrega a correta: algoritmos precisam controlar amplitudes e interferência para obter vantagens em tarefas específicas.</p>
+<div class="reading"><details><summary>VER NOTA DE ESTUDO</summary><p><b>Não confunda:</b> superposição não é sinônimo de incerteza por falta de informação clássica. É uma propriedade da estrutura matemática e experimental da teoria quântica.</p></details></div>
+<span class="tag">MECÂNICA QUÂNTICA</span><span class="tag">INTERFERÊNCIA</span><span class="tag">QUBITS</span>
+</section>
+
+<section class="chapter searchable" id="newton" data-search="newton leis movimento inércia força massa aceleração primeira segunda lei">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 03</span><div><h2>As leis de Newton</h2><p class="subtitle">Três princípios que transformaram a compreensão do movimento</p></div></div>
+<p class="lead">As leis do movimento formuladas por Isaac Newton descrevem como forças se relacionam com o movimento dos corpos. Elas formam a base da mecânica clássica e são extremamente úteis em situações do cotidiano, engenharia e astronomia.</p>
+<div class="definition"><strong>DEFINIÇÃO</strong>Na mecânica newtoniana, as leis do movimento relacionam o estado de movimento de um corpo às forças resultantes que atuam sobre ele, em referenciais inerciais.</div>
+<h3>Primeira Lei — Lei da Inércia</h3>
+<p>Um corpo permanece em repouso ou em movimento retilíneo uniforme se a força resultante sobre ele for nula. Isso significa que não é necessária uma força contínua para manter um movimento com velocidade constante; força resultante é necessária para alterar a velocidade.</p>
+<div class="figure">
+<svg viewBox="0 0 680 210" role="img" aria-label="Objeto em movimento retilíneo uniforme sem força resultante">
+<rect width="680" height="210" fill="#29251f" rx="4"/><path d="M55 157 H625" stroke="#e2d0ac" stroke-width="3"/><rect x="265" y="112" width="90" height="45" fill="#a77e4b" stroke="#f1dfbd" stroke-width="2"/><path d="M365 134 H535 M520 122 L535 134 L520 146" stroke="#e7c98e" stroke-width="3" fill="none"/><g fill="#f0dfbf" font-family="Georgia" font-size="16"><text x="250" y="83">Corpo</text><text x="385" y="105">Velocidade constante</text><text x="55" y="190" font-size="12">Força resultante = 0 → aceleração = 0</text></g></svg>
+<figcaption>Sem força resultante, a velocidade não muda. O desenho mostra um movimento uniforme idealizado.</figcaption>
+</div>
+<h3>Segunda Lei — Princípio Fundamental da Dinâmica</h3>
+<p>A força resultante sobre um corpo está relacionada à sua massa e à aceleração produzida. Para massa constante, a aceleração tem a direção e o sentido da força resultante: mais força produz maior aceleração; mais massa exige mais força para a mesma aceleração.</p>
+<div class="formula">ΣF = m · a</div>
+<p class="note">ΣF = força resultante (newton, N); m = massa (quilograma, kg); a = aceleração (metro por segundo ao quadrado, m/s²).</p>
+<div class="figure">
+<svg viewBox="0 0 680 220" role="img" aria-label="Carrinho recebendo uma força e acelerando">
+<rect width="680" height="220" fill="#29251f" rx="4"/><path d="M65 160 H615" stroke="#e2d0ac" stroke-width="3"/><rect x="230" y="108" width="125" height="48" rx="4" fill="#a77e4b" stroke="#f1dfbd" stroke-width="2"/><circle cx="255" cy="164" r="11" fill="#332b21" stroke="#e9d6b1" stroke-width="2"/><circle cx="330" cy="164" r="11" fill="#332b21" stroke="#e9d6b1" stroke-width="2"/><path d="M370 130 H550 M533 115 L550 130 L533 145" stroke="#79b58a" stroke-width="5" fill="none"/><g fill="#f0dfbf" font-family="Georgia" font-size="16"><text x="240" y="92">m</text><text x="405" y="105">Força resultante</text><text x="65" y="195" font-size="12">Uma força resultante acelera o carrinho.</text></g></svg>
+<figcaption>Quanto maior a força resultante para a mesma massa, maior será a aceleração.</figcaption>
+</div>
+<h3>Terceira Lei — Ação e reação</h3>
+<p>Quando um corpo A exerce uma força sobre um corpo B, B exerce simultaneamente uma força de mesma intensidade e mesma direção, mas sentido oposto, sobre A. As forças atuam em corpos diferentes; por isso, não se anulam entre si no diagrama de forças de um único corpo.</p>
+<p>Exemplo: ao caminhar, o pé empurra o chão para trás; o chão exerce uma força para a frente sobre o pé. Essa força do chão contribui para impulsionar o corpo.</p>
+<div class="formula">F⃗(A sobre B) = − F⃗(B sobre A)</div>
+<div class="reading"><details><summary>VER NOTA DE ESTUDO</summary><p>As leis de Newton funcionam muito bem em velocidades muito menores que a velocidade da luz e em escalas nas quais efeitos quânticos não dominam. Em situações extremas, usamos teorias mais abrangentes, como relatividade e mecânica quântica.</p></details></div>
+<span class="tag">MECÂNICA CLÁSSICA</span><span class="tag">DINÂMICA</span><span class="tag">FORÇA</span>
+</section>
+
+<section class="chapter searchable" id="terceira-lei" data-search="terceira lei newton ação reação forças pares interação exemplos">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 04</span><div><h2>A terceira lei de Newton</h2><p class="subtitle">Ação e reação: forças em pares de interação</p></div></div>
+<p class="lead">A terceira lei descreve uma característica fundamental das interações: forças não aparecem isoladamente. Quando dois corpos interagem, cada um exerce uma força sobre o outro.</p>
+<div class="definition"><strong>DEFINIÇÃO</strong>Se A exerce uma força sobre B, B exerce sobre A uma força de mesma intensidade e direção, mas de sentido oposto. O par atua em corpos diferentes e ocorre simultaneamente.</div>
+<div class="figure">
+<svg viewBox="0 0 680 275" role="img" aria-label="Pessoa empurrando uma caixa com forças opostas entre pessoa e caixa">
+<rect width="680" height="275" fill="#29251f" rx="4"/><path d="M40 220 H640" stroke="#e2d0ac" stroke-width="3"/><circle cx="175" cy="105" r="19" fill="#d9b982"/><path d="M175 126 L175 184 L145 215 M175 184 L205 215 M175 140 L220 155" stroke="#e9d6b1" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="245" y="158" width="110" height="62" fill="#a77e4b" stroke="#f0dfbf" stroke-width="2"/><path d="M225 145 H340 M325 133 L340 145 L325 157" stroke="#81c28c" stroke-width="4" fill="none"/><path d="M340 105 H225 M240 93 L225 105 L240 117" stroke="#d9a06f" stroke-width="4" fill="none"/><g fill="#f2e3c5" font-family="Georgia" font-size="14"><text x="60" y="55">Pessoa</text><text x="275" y="248">Caixa</text><text x="370" y="145">Força da pessoa sobre a caixa</text><text x="370" y="105">Força da caixa sobre a pessoa</text></g></svg>
+<figcaption>Ao empurrar a caixa, a pessoa recebe dela uma força oposta. As forças agem em objetos diferentes.</figcaption>
+</div>
+<h3>Por que elas não se cancelam?</h3>
+<p>É comum pensar: “se ação e reação têm a mesma intensidade e sentidos opostos, por que existe movimento?”. A resposta é que cada força atua em um corpo diferente. Para calcular a aceleração da caixa, analisamos as forças que atuam na caixa. A força que a caixa exerce na pessoa não entra nesse mesmo diagrama.</p>
+<h3>Exemplos no cotidiano</h3>
+<ul class="term-list"><li><b>Caminhar:</b> o pé empurra o chão para trás; o chão empurra o pé para a frente.</li><li><b>Nadar:</b> o nadador empurra a água para trás; a água exerce força para a frente no nadador.</li><li><b>Foguete:</b> gases são expelidos para trás; o foguete recebe uma força para a frente.</li><li><b>Livro sobre a mesa:</b> o livro empurra a mesa para baixo; a mesa empurra o livro para cima. Essa força de contato é distinta da força gravitacional exercida pela Terra.</li></ul>
+<h3>Artigo · A interação é o ponto central</h3>
+<p>A terceira lei é mais do que uma regra de equilíbrio. Ela descreve como dois corpos trocam forças durante uma interação. Um objeto pode acelerar mesmo enquanto exerce uma força de reação sobre outro, porque o efeito de cada força depende da massa e das demais forças que atuam em cada corpo.</p>
+<p>Em sistemas mais avançados, como eletromagnetismo e relatividade, a descrição de momento e de campos pode exigir cuidado adicional. Ainda assim, a ideia de que interações envolvem trocas físicas é central na compreensão das leis de conservação.</p>
+<div class="reading"><details><summary>TESTE SE VOCÊ ENTENDEU</summary><p><b>Pergunta:</b> ao empurrar uma parede, a parede também empurra você?<br><b>Resposta:</b> sim. As forças têm mesma intensidade e sentidos opostos, mas atuam em corpos diferentes. Se você não se move, isso depende também das outras forças, como o atrito do chão sobre seus pés.</p></details></div>
+<span class="tag">AÇÃO E REAÇÃO</span><span class="tag">INTERAÇÃO</span><span class="tag">MOMENTO</span>
+</section>
+
+<section class="chapter searchable" id="teoria-tudo" data-search="teoria de tudo unificação relatividade geral mecânica quântica gravidade">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 05</span><div><h2>A Teoria de Tudo</h2><p class="subtitle">A busca por uma estrutura capaz de unificar as leis fundamentais</p></div></div>
+<p class="lead">A expressão “Teoria de Tudo” designa a ideia de uma estrutura física única e consistente que descreva, em princípio, todas as partículas e interações fundamentais da natureza — incluindo a gravidade — em um mesmo quadro teórico.</p>
+<div class="definition"><strong>DEFINIÇÃO</strong>Uma Teoria de Tudo seria uma teoria fundamental que unificasse nossa descrição das interações e dos constituintes básicos da natureza. Até hoje, não existe uma teoria completa, confirmada experimentalmente, que cumpra esse objetivo.</div>
+<h3>O desafio da física moderna</h3>
+<p>Duas grandes estruturas sustentam a física contemporânea. A <b>relatividade geral</b>, de Albert Einstein, descreve a gravidade como geometria do espaço-tempo e funciona extraordinariamente bem em escalas astronômicas. A <b>teoria quântica de campos</b>, base do Modelo Padrão, descreve partículas elementares e três interações fundamentais: eletromagnética, fraca e forte.</p>
+<p>O problema é que a relatividade geral é uma teoria clássica, enquanto o Modelo Padrão é quântico. Em condições extremas, como o interior de buracos negros ou os primeiros instantes do universo, esperamos que seja necessária uma descrição quântica da gravidade. Construir uma teoria consistente e testável que una esses domínios é um dos grandes desafios da física.</p>
+<div class="figure">
+<svg viewBox="0 0 680 340" role="img" aria-label="Diagrama conceitual de relatividade geral e teoria quântica convergindo para uma teoria unificada ainda desconhecida">
+<rect width="680" height="340" fill="#29251f" rx="4"/>
+<rect x="35" y="55" width="245" height="105" rx="3" fill="#4b4030" stroke="#d4b77e"/><rect x="400" y="55" width="245" height="105" rx="3" fill="#4b4030" stroke="#d4b77e"/>
+<g fill="#f1dfbd" font-family="Georgia" text-anchor="middle"><text x="157" y="91" font-size="18">Relatividade geral</text><text x="157" y="119" font-size="13">Gravidade · espaço-tempo</text><text x="522" y="91" font-size="18">Teoria quântica</text><text x="522" y="119" font-size="13">Partículas · campos</text></g>
+<path d="M155 162 C155 230 280 210 320 260 M525 162 C525 230 400 210 360 260" stroke="#d7b77d" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<rect x="210" y="255" width="260" height="58" rx="3" fill="#6b4930" stroke="#e2c58b" stroke-width="2"/>
+<text x="340" y="279" fill="#fff0d0" text-anchor="middle" font-family="Georgia" font-size="17">Gravidade quântica?</text><text x="340" y="299" fill="#e0cba5" text-anchor="middle" font-family="Georgia" font-size="12">Unificação ainda em aberto</text>
+</svg>
+<figcaption>Esquema conceitual: duas teorias extremamente bem-sucedidas precisam ser conciliadas em um quadro mais profundo. O destino da unificação permanece em aberto.</figcaption>
+</div>
+<h3>Termos que aparecem nessa busca</h3>
+<ul class="term-list"><li><b>Unificação:</b> explicação de fenômenos diferentes a partir de princípios comuns.</li><li><b>Gravidade quântica:</b> área que busca descrever a gravidade usando princípios quânticos.</li><li><b>Modelo Padrão:</b> teoria que classifica partículas elementares e descreve as interações eletromagnética, fraca e forte.</li><li><b>Teoria das cordas:</b> família de propostas em que objetos fundamentais são descritos como modos de vibração de entidades unidimensionais; ainda não há confirmação experimental decisiva.</li><li><b>Gravitação quântica em loop:</b> programa de pesquisa que procura quantizar a geometria do espaço-tempo sem partir da mesma estrutura da teoria das cordas.</li></ul>
+<h3>Artigo · Uma teoria ainda não encontrada</h3>
+<p>Unificar não é apenas colocar equações lado a lado. Uma teoria fundamental precisa ser matematicamente consistente, recuperar os resultados já confirmados nos limites em que eles funcionam e fazer previsões que possam ser confrontadas com observações ou experimentos.</p>
+<p>Uma Teoria de Tudo também não seria necessariamente uma resposta automática a todas as perguntas da ciência, da biologia ou da história. Mesmo conhecendo leis fundamentais, sistemas complexos podem exigir modelos próprios, dados e métodos específicos. A expressão refere-se à ambição de uma descrição fundamental da física, não a uma enciclopédia de todo conhecimento humano.</p>
+<div class="reading"><details><summary>VER NOTA DE ESTUDO</summary><p><b>Status científico:</b> a Teoria de Tudo é um objetivo de pesquisa, não uma teoria pronta. Teoria das cordas e gravidade quântica em loop são linhas de investigação, não soluções experimentalmente confirmadas.</p></details></div>
+<span class="tag">FÍSICA TEÓRICA</span><span class="tag">COSMOLOGIA</span><span class="tag">UNIFICAÇÃO</span>
+</section>
+
+<section class="chapter searchable" id="glossario" data-search="glossário termos massa força energia gravidade espaço tempo partícula">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 06</span><div><h2>Glossário do pesquisador</h2><p class="subtitle">Palavras essenciais para ler os documentos deste arquivo</p></div></div>
+<div class="columns">
+<div><h3>Conceitos físicos</h3><ul class="term-list"><li><b>Aceleração:</b> variação da velocidade ao longo do tempo.</li><li><b>Energia:</b> grandeza associada à capacidade de produzir transformações; conserva-se em sistemas isolados.</li><li><b>Força:</b> interação capaz de alterar o movimento ou deformar um corpo.</li><li><b>Gravidade:</b> interação associada à atração entre massas na descrição newtoniana; na relatividade geral, relaciona-se à geometria do espaço-tempo.</li><li><b>Massa:</b> propriedade relacionada à inércia e, na gravitação, à interação gravitacional.</li><li><b>Partícula elementar:</b> entidade sem estrutura interna conhecida no modelo atual.</li></ul></div>
+<div><h3>Cosmos e quântica</h3><ul class="term-list"><li><b>Cosmologia:</b> estudo científico do universo como um todo.</li><li><b>Espaço-tempo:</b> estrutura de quatro dimensões que reúne espaço e tempo na relatividade.</li><li><b>Interferência:</b> combinação de ondas ou amplitudes que pode reforçar ou reduzir um sinal.</li><li><b>Lente gravitacional:</b> desvio e distorção da luz pela gravidade de uma distribuição de massa.</li><li><b>Superposição:</b> combinação linear de estados quânticos.</li><li><b>Teoria científica:</b> estrutura explicativa ampla, testada e sustentada por evidências; não é mero palpite.</li></ul></div>
+</div>
+</section>
+
+<section class="chapter searchable" id="referencias" data-search="referências fontes leitura nasa cern openstax física">
+<div class="chapter-head"><span class="chapter-no">ARQUIVO 07</span><div><h2>Biblioteca e referências</h2><p class="subtitle">Portas de entrada para aprofundar os estudos</p></div></div>
+<p>Este arquivo é uma introdução didática. Para aprofundar, consulte materiais de instituições científicas e livros-texto. As páginas abaixo são referências externas para estudo, não substituem artigos técnicos especializados.</p>
+<ul class="term-list">
+<li><b>NASA — Dark Matter:</b> <a href="https://science.nasa.gov/universe/dark-matter-dark-energy/" target="_blank" rel="noopener">introdução à matéria escura e energia escura</a>.</li>
+<li><b>CERN — The Standard Model:</b> <a href="https://home.cern/science/physics/standard-model" target="_blank" rel="noopener">visão geral do Modelo Padrão</a>.</li>
+<li><b>OpenStax — University Physics:</b> <a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener">livro aberto sobre mecânica clássica</a>.</li>
+<li><b>Nobel Prize — Quantum mechanics:</b> <a href="https://www.nobelprize.org/prizes/physics/" target="_blank" rel="noopener">história e descobertas da física</a>.</li>
+<li><b>Einstein Online:</b> <a href="https://www.einstein-online.info/" target="_blank" rel="noopener">relatividade e espaço-tempo</a>.</li>
+</ul>
+<div class="definition"><strong>COMO USAR ESTE ARQUIVO</strong>Comece pela definição, identifique os termos, observe a ilustração e depois leia o artigo. Ao final, tente explicar o conceito com suas próprias palavras e diferenciar o que já foi observado daquilo que continua sendo hipótese ou questão em aberto.</div>
+</section>
+</main>
+</div>
+<footer class="footer">ARQUIVUM · BIBLIOTECA DE CIÊNCIAS NATURAIS · “PERGUNTAR É O PRINCÍPIO DA DESCOBERTA.”</footer>
+</div>
+</div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑ TOPO</button>
+<script>
+const search=document.getElementById('search');
+const chapters=[...document.querySelectorAll('.searchable')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLocaleLowerCase('pt-BR');
+ chapters.forEach(ch=>{
+  const match=!q || (ch.innerText+' '+(ch.dataset.search||'')).toLocaleLowerCase('pt-BR').includes(q);
+  ch.style.display=match?'':'none';
+ });
+ document.querySelectorAll('.index-card').forEach(card=>{
+  card.style.display=!q || card.innerText.toLocaleLowerCase('pt-BR').includes(q)?'':'none';
+ });
+});
+const links=[...document.querySelectorAll('.nav-link')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+  }
+ });
+},{rootMargin:'-20% 0px -65% 0px'});
+document.querySelectorAll('main section[id]').forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>

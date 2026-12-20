@@ -1,0 +1,72 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+:root{--paper:#ead9b5;--paper2:#f3e8ce;--ink:#30251b;--muted:#79664d;--red:#873d2e;--gold:#a47b3f;--line:rgba(74,52,30,.27);--shadow:rgba(48,31,15,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.65;background:#b9a17a url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+button,input{font:inherit}
+a{color:inherit}
+.shell{max-width:1440px;margin:26px auto;padding:0 22px}
+.parchment{position:relative;min-height:calc(100vh - 52px);background:var(--paper);border:1px solid #8e7651;box-shadow:0 12px 45px var(--shadow),inset 0 0 75px rgba(113,76,34,.12);overflow:hidden}
+.parchment:before,.parchment:after{content:"";position:absolute;pointer-events:none;inset:12px;border:1px solid rgba(111,77,39,.25);z-index:1}
+.masthead{position:relative;text-align:center;padding:38px 30px 28px;border-bottom:3px double var(--line);background:linear-gradient(180deg,rgba(255,248,226,.45),transparent)}
+.kicker{font:11px 'Cinzel',serif;letter-spacing:4px;text-transform:uppercase;color:var(--red)}
+.brand{font:clamp(35px,6vw,68px) 'IM Fell English',serif;letter-spacing:5px;margin:3px 0 0;color:#382719}
+.brand-sub{font:italic 17px 'IM Fell English',serif;color:var(--muted);margin:0}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin:12px auto 0;max-width:420px}
+.rule:before,.rule:after{content:"";height:1px;background:var(--gold);flex:1}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr)}
+.sidebar{padding:26px 22px 45px;border-right:1px solid var(--line);background:rgba(128,91,45,.055);position:relative;z-index:2}
+.side-title{font:12px 'Cinzel',serif;letter-spacing:2px;color:var(--red);margin:0 0 14px}
+.search{width:100%;padding:11px 12px;border:1px solid #a68e68;background:rgba(255,250,235,.5);color:var(--ink);outline:none;margin-bottom:22px}
+.search:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(135,61,46,.12)}
+.nav-group{margin:0 0 24px}
+.nav-link{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:7px 9px;margin:2px 0;border-left:2px solid transparent;font-size:16px;color:#594832;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(135,61,46,.08);border-left-color:var(--red);color:var(--red)}
+.nav-link small{font:10px 'Cinzel',serif;color:#9a805a}
+.sidebar-note{margin-top:30px;padding:14px;border:1px solid var(--line);font:italic 15px 'IM Fell English',serif;color:var(--muted);background:rgba(255,250,235,.25)}
+main{min-width:0;padding:34px clamp(20px,5vw,72px) 70px;position:relative;z-index:2}
+.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:26px;font:10px 'Cinzel',serif;letter-spacing:1.5px;color:var(--muted)}
+.toolbar button{border:1px solid var(--gold);background:transparent;color:var(--red);padding:6px 10px;cursor:pointer;font:10px 'Cinzel',serif}
+.toolbar button:hover{background:var(--red);color:var(--paper2)}
+.hero{padding:20px 0 35px;text-align:center}
+.ornament{font-size:26px;color:var(--gold);letter-spacing:12px}
+.hero h1{font:clamp(28px,4vw,48px) 'IM Fell English',serif;margin:8px 0;color:#382719}
+.hero p{max-width:720px;margin:0 auto;color:#67543d;font-size:20px}
+.hero-stamp{display:inline-block;margin-top:22px;border:1px solid var(--red);padding:5px 13px;color:var(--red);font:10px 'Cinzel',serif;letter-spacing:2px;transform:rotate(-2deg)}
+.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:28px 0 46px}
+.index-card{display:grid;grid-template-columns:88px 1fr;gap:15px;align-items:center;padding:17px;border:1px solid var(--line);background:rgba(255,248,228,.32);text-decoration:none;transition:.2s}
+.index-card:hover{transform:translateY(-3px);box-shadow:0 7px 17px var(--shadow);border-color:var(--gold)}
+.index-card .seal{width:78px;height:78px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--red);font:26px 'IM Fell English',serif;background:radial-gradient(circle,rgba(255,255,255,.3),transparent)}
+.index-card strong{display:block;font:17px 'Cinzel',serif;color:#442e1d}
+.index-card span{font-size:15px;color:var(--muted)}
+.chapter{padding:38px 0 48px;border-top:3px double var(--line);scroll-margin-top:80px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.chapter-no{font:12px 'Cinzel',serif;color:var(--red);border:1px solid var(--red);padding:7px 9px;white-space:nowrap}
+.chapter h2{font:clamp(27px,4vw,39px) 'IM Fell English',serif;margin:0;line-height:1.1;color:#382719}
+.subtitle{font-style:italic;color:var(--muted);margin:5px 0 0;font-size:17px}
+h3{font:20px 'Cinzel',serif;color:#613b28;margin:28px 0 9px}
+p{margin:10px 0}
+.lead{font-size:21px;color:#4c3928}
+.definition{padding:16px 19px;border-left:4px solid var(--red);background:rgba(135,61,46,.07);margin:22px 0}
+.definition strong{font:11px 'Cinzel',serif;letter-spacing:1.5px;color:var(--red);display:block;margin-bottom:5px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.term-list{margin:8px 0;padding-left:22px}
+.term-list li{padding:3px 0}
+.term-list b{color:#5b3926}
+.figure{margin:24px 0;padding:15px;border:1px solid var(--line);background:rgba(255,249,231,.48);text-align:center}
+.figure svg{width:100%;max-width:650px;height:auto;display:block;margin:auto}
+.figure figcaption{font:italic 15px 'IM Fell English',serif;color:var(--muted);margin-top:10px}
+.article{margin-top:18px}
+.formula{font:22px 'IM Fell English',serif;text-align:center;padding:17px;background:rgba(164,123,63,.1);border:1px dashed var(--gold);margin:17px 0;color:#563722}
+.note{font-size:16px;color:var(--muted);font-style:italic}
+.reading{border:1px solid var(--line);padding:16px 19px;margin:20px 0;background:rgba(255,248,228,.25)}
+.reading summary{cursor:pointer;font:13px 'Cinzel',serif;color:var(--red);letter-spacing:1px}
+.reading p{margin-bottom:0}
+.tag{display:inline-block;font:10px 'Cinzel',serif;letter-spacing:1px;color:var(--red);border:1px solid var(--line);padding:3px 7px;margin:3px}
+.footer{border-top:3px double var(--line);padding:25px;text-align:center;color:var(--muted);font:11px 'Cinzel',serif;letter-spacing:1px}
+.backtop{position:fixed;right:22px;bottom:20px;background:#563722;color:var(--paper2);border:1px solid var(--gold);padding:10px 13px;cursor:pointer;z-index:5;box-shadow:0 3px 12px var(--shadow)}
+.empty{display:none;color:var(--red);font-style:italic;padding:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:18px 22px}.sidebar .nav-group{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}.side-title{width:100%}.nav-link{padding:5px 8px}.sidebar-note{display:none}.index-grid{grid-template-columns:1fr}main{padding:25px 22px 55px}}
+@media(max-width:560px){.shell{padding:0;margin:0}.parchment{min-height:100vh}.masthead{padding:28px 16px 20px}.brand{letter-spacing:2px}.layout{display:block}.sidebar{padding:15px}.sidebar .search{margin-bottom:12px}.nav-link{font-size:14px}.toolbar{font-size:9px;flex-wrap:wrap}.columns{grid-template-columns:1fr}.chapter-head{gap:10px}.chapter-no{font-size:10px}.hero p{font-size:18px}.index-card{grid-template-columns:65px 1fr;padding:12px}.index-card .seal{width:58px;height:58px}.backtop{right:12px;bottom:12px}}
+@media print{body{background:white}.shell{margin:0;padding:0}.parchment{box-shadow:none;border:0}.sidebar,.toolbar button,.backtop{display:none}.layout{display:block}main{padding:15px}.chapter{break-inside:avoid}.reading{display:none}.parchment:before,.parchment:after{display:none}}

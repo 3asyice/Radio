@@ -702,95 +702,88 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 
 
  ];
+
 let indiceAtual = 0;
 let dataInicioFaixa = null;
-function formatarHorario(date)
-{
-return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
+let timerProximaFaixa = null;
+
+const inicioEmSegundos = (faixa) =>
+  faixa.inicio * 3600 + faixa.minuto * 60 + faixa.segundo;
+
+function formatarHorario(date) {
+  return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
 }
 
 function atualizarInterface(indice) {
-const atual = playlist[indice];
-const proximo = playlist[(indice + 1) % playlist.length];
-
-audioAtualTexto.textContent = atual.nome;
-proximoAudioTexto.textContent = proximo.nome;
-
-const horaInicioFormatada = formatarHorario(dataInicioFaixa);
-
-    // Calcula horário de término com base na duração
-if (!isNaN(audio.duration) && audio.duration > 0) {
-const dataFim = new Date(dataInicioFaixa.getTime() + audio.duration * 1000);
-const horaFimFormatada = formatarHorario(dataFim);
-      horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: ${horaFimFormatada}`;
-} else {
-horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: carregando...`;
-}
-}
-function tocarFaixa(indice) {
-const faixa = playlist[indice];
-source.src = faixa.arquivo;
-audio.load();
-
-    // Marca horário de início da faixa
-dataInicioFaixa = new Date();
-audio.play().catch(e => {
-console.warn("Erro ao tocar áudio:", e);
-});
-audio.onloadedmetadata = () => {
-atualizarInterface(indice);
-};
-}
-
-audio.addEventListener("ended", () => {
-indiceAtual = (indiceAtual + 1) % playlist.length;
-tocarFaixa(indiceAtual);
-});
- startBtn.addEventListener("click", () => {
-    startBtn.style.display = "none";
-    audio.style.display = "block";
-    indiceAtual = definirIndiceInicial();
-    tocarFaixa(indiceAtual);
-  });
-
-  function definirIndiceInicial() {
-  const agora = new Date();
-  const hora = agora.getHours();
-  const minuto = agora.getMinutes();
-  
-  // Pega a faixa mais próxima (hora igual e minuto menor ou igual)
-  const faixasValidas = playlist
-    .map((p, i) => ({ ...p, i }))
-    .filter(p => p.inicio === hora && p.minuto <= minuto);
-  
-  if (faixasValidas.length > 0) {
-    const ultimaFaixa = faixasValidas[faixasValidas.length - 1];
-    return ultimaFaixa.i;
+  const atual = playlist[indice];
+  const proximo = playlist[(indice + 1) % playlist.length];
+  audioAtualTexto.textContent = atual.nome;
+  proximoAudioTexto.textContent = proximo.nome;
+  const horaInicioFormatada = formatarHorario(dataInicioFaixa);
+  if (!isNaN(audio.duration) && audio.duration > 0) {
+    const dataFim = new Date(dataInicioFaixa.getTime() + audio.duration * 1000);
+    horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: ${formatarHorario(dataFim)}`;
+  } else {
+    horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: carregando...`;
   }
-  
-  return 0;
 }
 
-  window.addEventListener("beforeunload", () => {
-    localStorage.setItem("indiceAtual", indiceAtual);
-    localStorage.setItem("tempoAtual", audio.currentTime);
-  });
-
-  indiceAtual = parseInt(localStorage.getItem("indiceAtual")) || definirIndiceInicial();
-  const tempoSalvo = parseFloat(localStorage.getItem("tempoAtual")) || 0;
-
-  tocarFaixa(indiceAtual);
-  audio.currentTime = tempoSalvo;
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      audio.play().catch(() => {});
-    }
-  });
+function tocarFaixa(indice, offsetSegundos = 0) {
+  clearTimeout(timerProximaFaixa);
+  indiceAtual = indice;
+  const faixa = playlist[indice];
+  source.src = faixa.arquivo;
+  audio.load();
+  dataInicioFaixa = new Date(Date.now() - offsetSegundos * 1000);
   
-// novo
-let wakeLock = null;
+  audio.onloadedmetadata = () => {
+    atualizarInterface(indice);
+    if (offsetSegundos >= audio.duration) {
+      const agora = new Date();
+      const segundosAgora = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+      const proxima = playlist[(indice + 1) % playlist.length];
+      let espera = inicioEmSegundos(proxima) - segundosAgora;
+      if (espera <= 0) espera += 24 * 3600;
+      audioAtualTexto.textContent = "—";
+      proximoAudioTexto.textContent = proxima.nome;
+      timerProximaFaixa = setTimeout(sincronizarComHorario, espera * 1000);
+      return;
+    }
+    audio.currentTime = offsetSegundos;
+    audio.play().catch(e => console.warn("Erro ao tocar áudio:", e));
+  };
+}
 
+function sincronizarComHorario() {
+  const agora = new Date();
+  const segundosAgora =
+    agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+  
+  let indice = playlist.length - 1;
+  for (let i = 0; i < playlist.length; i++) {
+    if (inicioEmSegundos(playlist[i]) <= segundosAgora) indice = i;
+    else break;
+  }
+  const offset = segundosAgora - inicioEmSegundos(playlist[indice]);
+  tocarFaixa(indice, offset >= 0 ? offset : 0);
+}
+
+audio.addEventListener("ended", sincronizarComHorario);
+
+startBtn.addEventListener("click", () => {
+  startBtn.style.display = "none";
+  audio.style.display = "block";
+  ativarWakeLock();
+  sincronizarComHorario();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && audio.paused && startBtn.style.display === "none") {
+    sincronizarComHorario();
+  }
+});
+
+let wakeLock = null;
 async function ativarWakeLock() {
   try {
     wakeLock = await navigator.wakeLock.request('screen');
