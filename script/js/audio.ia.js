@@ -709,111 +709,93 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 
 let indiceAtual = 0;
 let dataInicioFaixa = null;
-let timerProximaFaixa = null;
-let iniciado = false;
-
-const inicioEmSegundos = (faixa) =>
-  faixa.inicio * 3600 + faixa.minuto * 60 + faixa.segundo;
-
-// Garante a grade em ordem cronológica
-playlist.sort((a, b) => inicioEmSegundos(a) - inicioEmSegundos(b));
-
-function segundosAgora() {
-  const agora = new Date();
-  return agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
-}
-
-function formatarHorario(date) {
-  return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
+function formatarHorario(date)
+{
+return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
 }
 
 function atualizarInterface(indice) {
-  const atual = playlist[indice];
-  const proximo = playlist[(indice + 1) % playlist.length];
-  audioAtualTexto.textContent = atual.nome;
-  proximoAudioTexto.textContent = proximo.nome;
-  const horaInicioFormatada = formatarHorario(dataInicioFaixa);
-  if (!isNaN(audio.duration) && audio.duration > 0) {
-    const dataFim = new Date(dataInicioFaixa.getTime() + audio.duration * 1000);
-    horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: ${formatarHorario(dataFim)}`;
-  } else {
-    horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: carregando...`;
-  }
+const atual = playlist[indice];
+const proximo = playlist[(indice + 1) % playlist.length];
+
+audioAtualTexto.textContent = atual.nome;
+proximoAudioTexto.textContent = proximo.nome;
+
+const horaInicioFormatada = formatarHorario(dataInicioFaixa);
+
+    // Calcula horário de término com base na duração
+if (!isNaN(audio.duration) && audio.duration > 0) {
+const dataFim = new Date(dataInicioFaixa.getTime() + audio.duration * 1000);
+const horaFimFormatada = formatarHorario(dataFim);
+      horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: ${horaFimFormatada}`;
+} else {
+horarioAtualTexto.textContent = `Início: ${horaInicioFormatada} | Fim: carregando...`;
+}
+}
+function tocarFaixa(indice) {
+const faixa = playlist[indice];
+source.src = faixa.arquivo;
+audio.load();
+
+    // Marca horário de início da faixa
+dataInicioFaixa = new Date();
+audio.play().catch(e => {
+console.warn("Erro ao tocar áudio:", e);
+});
+audio.onloadedmetadata = () => {
+atualizarInterface(indice);
+};
 }
 
-function aguardarProxima(indice) {
-  const proxima = playlist[(indice + 1) % playlist.length];
-  let espera = inicioEmSegundos(proxima) - segundosAgora();
-  if (espera <= 0) espera += 24 * 3600;
-  audioAtualTexto.textContent = "—";
-  proximoAudioTexto.textContent = proxima.nome;
-  horarioAtualTexto.textContent = `Próxima faixa às ${formatarHorario(new Date(Date.now() + espera * 1000))}`;
-  clearTimeout(timerProximaFaixa);
-  timerProximaFaixa = setTimeout(sincronizarComHorario, espera * 1000);
-}
+audio.addEventListener("ended", () => {
+indiceAtual = (indiceAtual + 1) % playlist.length;
+tocarFaixa(indiceAtual);
+});
+ startBtn.addEventListener("click", () => {
+    startBtn.style.display = "none";
+    audio.style.display = "block";
+    indiceAtual = definirIndiceInicial();
+    tocarFaixa(indiceAtual);
+  });
 
-function tocarFaixa(indice, offsetSegundos = 0) {
-  clearTimeout(timerProximaFaixa);
-  indiceAtual = indice;
-  const faixa = playlist[indice];
-  source.src = faixa.arquivo;
-  audio.load();
-  dataInicioFaixa = new Date(Date.now() - offsetSegundos * 1000);
+  function definirIndiceInicial() {
+  const agora = new Date();
+  const hora = agora.getHours();
+  const minuto = agora.getMinutes();
   
-  audio.onloadedmetadata = () => {
-    atualizarInterface(indice);
-    if (isFinite(audio.duration) && offsetSegundos >= audio.duration) {
-      aguardarProxima(indice);
-      return;
+  // Pega a faixa mais próxima (hora igual e minuto menor ou igual)
+  const faixasValidas = playlist
+    .map((p, i) => ({ ...p, i }))
+    .filter(p => p.inicio === hora && p.minuto <= minuto);
+  
+  if (faixasValidas.length > 0) {
+    const ultimaFaixa = faixasValidas[faixasValidas.length - 1];
+    return ultimaFaixa.i;
+  }
+  
+  return 0;
+}
+
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("indiceAtual", indiceAtual);
+    localStorage.setItem("tempoAtual", audio.currentTime);
+  });
+
+  indiceAtual = parseInt(localStorage.getItem("indiceAtual")) || definirIndiceInicial();
+  const tempoSalvo = parseFloat(localStorage.getItem("tempoAtual")) || 0;
+
+  tocarFaixa(indiceAtual);
+  audio.currentTime = tempoSalvo;
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      audio.play().catch(() => {});
     }
-    audio.currentTime = offsetSegundos;
-    audio.play().catch(e => console.warn("Erro ao tocar áudio:", e));
-  };
+  });
   
-  audio.onerror = () => {
-    console.warn("Arquivo não carregou:", faixa.arquivo);
-    aguardarProxima(indice);
-  };
-}
-
-function sincronizarComHorario() {
-  const agora = segundosAgora();
-  let indice = playlist.length - 1;
-  for (let i = 0; i < playlist.length; i++) {
-    if (inicioEmSegundos(playlist[i]) <= agora) indice = i;
-    else break;
-  }
-  const offset = agora - inicioEmSegundos(playlist[indice]);
-  tocarFaixa(indice, offset >= 0 ? offset : 0);
-}
-
-audio.addEventListener("ended", sincronizarComHorario);
-
-// Corrige a deriva: se o áudio sair do ponto ao vivo, volta pro lugar
-setInterval(() => {
-  if (!iniciado || audio.paused || !isFinite(audio.duration)) return;
-  const esperado = segundosAgora() - inicioEmSegundos(playlist[indiceAtual]);
-  if (esperado >= 0 && Math.abs(audio.currentTime - esperado) > 8) {
-    audio.currentTime = esperado;
-  }
-}, 30000);
-
-startBtn.addEventListener("click", () => {
-  iniciado = true;
-  startBtn.style.display = "none";
-  audio.style.display = "block";
-  ativarWakeLock();
-  sincronizarComHorario();
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && iniciado) {
-    ativarWakeLock();
-    if (audio.paused) sincronizarComHorario();
-  }
-});
-
+// novo
 let wakeLock = null;
+
 async function ativarWakeLock() {
   try {
     wakeLock = await navigator.wakeLock.request('screen');
