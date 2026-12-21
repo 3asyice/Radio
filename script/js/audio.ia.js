@@ -377,7 +377,7 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 50:41
 { nome: "Charlotte Gainsbourg - Hey Joe", arquivo: "assets/13h/CharlotteGainsbourg_HeyJoe.mp3", inicio: 13, minuto: 50, segundo: 41,  fim: 14 },
 // 55:34 +1min
-{ nome: "Nicky Romero - Toulouse", arquivo: "assets/13h/NickyRomero_Toulouse.mp3", inicio: 13, minuto: 50, segundo: 41,  fim: 14 },
+{ nome: "Nicky Romero - Toulouse", arquivo: "assets/13h/NickyRomero_Toulouse.mp3", inicio: 13, minuto: 55, segundo: 34,  fim: 14 },
 // 59:43
 
 // 14h
@@ -417,7 +417,7 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 7:48
 { nome: "Gloria Gaynor - I Will Survive", arquivo: "assets/15h/GloriaGaynor_IWillSurvive.mp3", inicio: 15, minuto: 7, segundo: 48, fim: 16 },
 // 11:37 +1min
-{ nome: "KMFDM - Son of a Gun", arquivo: "assets/15h/KMFDM_SonofaGun.mp", inicio: 15, minuto: 11, segundo: 37, fim: 16 },
+{ nome: "KMFDM - Son of a Gun", arquivo: "assets/15h/KMFDM_SonofaGun.mp3", inicio: 15, minuto: 11, segundo: 37, fim: 16 },
 // 16:01 +1min
 { nome: "Excessive Force - Blitzkrieg (Sturzkampf)", arquivo: "assets/15h/Blitzkrieg_Sturzkampf.mp3", inicio: 15, minuto: 16, segundo: 1, fim: 16 },
 // 19:32
@@ -469,7 +469,11 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 { nome: "Lux Aeterna - REQUIEM FOR A DREAM", arquivo: "assets/17h/TheSLuxAeterna_REQUIEMFORADREAM.mp3", inicio: 17, minuto: 5, segundo: 21, fim: 18 },
 // 09:12 +1min
 { nome: "Highly Suspect - I Am", arquivo: "assets/17h/HighlySuspect_IAm.mp3", inicio: 17, minuto: 9, segundo: 12, fim: 18 },
-{ nome: "Highly Suspect - Alien Spaceship", arquivo: "assets/17h/HighlySuspect_AlienSpaceship.mp3", inicio: 17, minuto: 9, segundo: 12, fim: 18 },
+// 09:12
+// 03:31
+// 12:43
+{ nome: "Highly Suspect - Alien Spaceship", arquivo: "assets/17h/HighlySuspect_AlienSpaceship.mp3", inicio: 17, minuto: 12, segundo: 43, fim: 18 },
+
 
 // 18h
 { nome: "Mapei - Don't Wait", arquivo: "assets/18h/Mapei_DontWait.mp3", inicio: 18, minuto: 0, segundo: 0, fim: 19 },
@@ -555,7 +559,7 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 20h
 { nome: "Locutor — Programação", arquivo: "assets/20h/Locutor_000.mp3", inicio: 20, minuto: 0, segundo: 0, fim: 21 },
 // 00:20
-{ nome: "Murcof — Reflejo", arquivo: "assets/20h/Murcof_Reflejo.mp3", inicio: 20, minuto: 20, segundo: 34, fim: 21 },
+{ nome: "Murcof — Reflejo", arquivo: "assets/20h/Murcof_Reflejo.mp3", inicio: 20, minuto: 0, segundo: 20, fim: 21 },
 // 9:26
 { nome: "Massiveattack — Red Light Means Go", arquivo: "assets/20h/massiveattack_Red_Light_Means_Go.mp3", inicio: 20, minuto: 9, segundo: 26, fim: 21 },
 // 11:30
@@ -687,7 +691,7 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 // 34:20 +1min
 { nome: "Scanners - Baby Blue", arquivo: "assets/23h/Scanners_BabyBlue.mp3", inicio: 23, minuto: 34, segundo: 20, fim: 24 },
 // 38:48
-{ nome: "Working For The Company - Graveyard Lovers", arquivo: "assets/23h/WORKINGFORTHECOMPANYGRAVEYARDLOVERS.mp3", inicio: 23, minuto: 34, segundo: 20, fim: 24 },
+{ nome: "Working For The Company - Graveyard Lovers", arquivo: "assets/23h/WORKINGFORTHECOMPANYGRAVEYARDLOVERS.mp3", inicio: 23, minuto: 38, segundo: 48, fim: 24 },
 // 43:25 +1min
 { nome: "I Don't Want To Set The World On Fire - The Ink Spots", arquivo: "assets/23h/IDontWantToSetTheWorldOnFireTheInkSpots.mp3", inicio: 23, minuto: 43, segundo: 25, fim: 24 },
 // 46:29
