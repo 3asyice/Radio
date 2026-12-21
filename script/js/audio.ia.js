@@ -710,9 +710,18 @@ const horarioAtualTexto = document.getElementById("horario_atual");
 let indiceAtual = 0;
 let dataInicioFaixa = null;
 let timerProximaFaixa = null;
+let iniciado = false;
 
 const inicioEmSegundos = (faixa) =>
   faixa.inicio * 3600 + faixa.minuto * 60 + faixa.segundo;
+
+// Garante a grade em ordem cronológica
+playlist.sort((a, b) => inicioEmSegundos(a) - inicioEmSegundos(b));
+
+function segundosAgora() {
+  const agora = new Date();
+  return agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+}
 
 function formatarHorario(date) {
   return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
@@ -732,6 +741,17 @@ function atualizarInterface(indice) {
   }
 }
 
+function aguardarProxima(indice) {
+  const proxima = playlist[(indice + 1) % playlist.length];
+  let espera = inicioEmSegundos(proxima) - segundosAgora();
+  if (espera <= 0) espera += 24 * 3600;
+  audioAtualTexto.textContent = "—";
+  proximoAudioTexto.textContent = proxima.nome;
+  horarioAtualTexto.textContent = `Próxima faixa às ${formatarHorario(new Date(Date.now() + espera * 1000))}`;
+  clearTimeout(timerProximaFaixa);
+  timerProximaFaixa = setTimeout(sincronizarComHorario, espera * 1000);
+}
+
 function tocarFaixa(indice, offsetSegundos = 0) {
   clearTimeout(timerProximaFaixa);
   indiceAtual = indice;
@@ -742,39 +762,44 @@ function tocarFaixa(indice, offsetSegundos = 0) {
   
   audio.onloadedmetadata = () => {
     atualizarInterface(indice);
-    if (offsetSegundos >= audio.duration) {
-      const agora = new Date();
-      const segundosAgora = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
-      const proxima = playlist[(indice + 1) % playlist.length];
-      let espera = inicioEmSegundos(proxima) - segundosAgora;
-      if (espera <= 0) espera += 24 * 3600;
-      audioAtualTexto.textContent = "—";
-      proximoAudioTexto.textContent = proxima.nome;
-      timerProximaFaixa = setTimeout(sincronizarComHorario, espera * 1000);
+    if (isFinite(audio.duration) && offsetSegundos >= audio.duration) {
+      aguardarProxima(indice);
       return;
     }
     audio.currentTime = offsetSegundos;
     audio.play().catch(e => console.warn("Erro ao tocar áudio:", e));
   };
+  
+  audio.onerror = () => {
+    console.warn("Arquivo não carregou:", faixa.arquivo);
+    aguardarProxima(indice);
+  };
 }
 
 function sincronizarComHorario() {
-  const agora = new Date();
-  const segundosAgora =
-    agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
-  
+  const agora = segundosAgora();
   let indice = playlist.length - 1;
   for (let i = 0; i < playlist.length; i++) {
-    if (inicioEmSegundos(playlist[i]) <= segundosAgora) indice = i;
+    if (inicioEmSegundos(playlist[i]) <= agora) indice = i;
     else break;
   }
-  const offset = segundosAgora - inicioEmSegundos(playlist[indice]);
+  const offset = agora - inicioEmSegundos(playlist[indice]);
   tocarFaixa(indice, offset >= 0 ? offset : 0);
 }
 
 audio.addEventListener("ended", sincronizarComHorario);
 
+// Corrige a deriva: se o áudio sair do ponto ao vivo, volta pro lugar
+setInterval(() => {
+  if (!iniciado || audio.paused || !isFinite(audio.duration)) return;
+  const esperado = segundosAgora() - inicioEmSegundos(playlist[indiceAtual]);
+  if (esperado >= 0 && Math.abs(audio.currentTime - esperado) > 8) {
+    audio.currentTime = esperado;
+  }
+}, 30000);
+
 startBtn.addEventListener("click", () => {
+  iniciado = true;
   startBtn.style.display = "none";
   audio.style.display = "block";
   ativarWakeLock();
@@ -782,8 +807,9 @@ startBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && audio.paused && startBtn.style.display === "none") {
-    sincronizarComHorario();
+  if (document.visibilityState === "visible" && iniciado) {
+    ativarWakeLock();
+    if (audio.paused) sincronizarComHorario();
   }
 });
 
