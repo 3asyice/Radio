@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>guilherme_2k5</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:#000; color:#f5f5f5; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .phone { max-width:480px; margin:0 auto; min-height:100vh; background:#0b0e13; padding-bottom:40px; }
+
+  /* barra superior */
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 16px 8px; }
+  .topbar .plus { font-size:34px; font-weight:200; line-height:1; }
+  .topbar .user { display:flex; align-items:center; gap:6px; font-size:21px; font-weight:700; }
+  .topbar .user .lock { font-size:16px; }
+  .topbar .user .chev { font-size:14px; color:#ccc; }
+  .topbar .dot { width:9px; height:9px; border-radius:50%; background:#ff3040; }
+  .topbar .muse { color:#0095f6; font-weight:800; font-style:italic; font-size:22px; }
+  .topbar .burger { font-size:26px; }
+
+  /* cabeçalho */
+  .header { display:flex; gap:18px; padding:14px 16px 0; align-items:flex-start; }
+  .avatar-wrap { position:relative; flex:0 0 auto; margin-top:18px; }
+  .note { position:absolute; top:-34px; left:50%; transform:translateX(-50%); background:#26292f; color:#d8d8d8;
+          font-size:12px; text-align:center; padding:6px 10px; border-radius:14px; width:104px; line-height:1.25; z-index:2; }
+  .note::after { content:""; position:absolute; bottom:-5px; left:38px; width:10px; height:10px; background:#26292f; border-radius:50%; }
+  .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; display:block; }
+  .avatar-plus { position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%;
+                 background:#fff; color:#000; font-size:20px; font-weight:600; display:flex; align-items:center; justify-content:center;
+                 border:3px solid #0b0e13; }
+  .info { flex:1; padding-top:6px; }
+  .name { font-size:17px; font-weight:700; }
+  .name span { color:#a8a8a8; font-weight:400; }
+  .stats { display:flex; gap:34px; margin-top:14px; }
+  .stats b { display:block; font-size:17px; }
+  .stats small { color:#e8e8e8; font-size:14px; }
+
+  .bio { padding:14px 16px 0; }
+  .bio .line { font-family:"Old English Text MT","UnifrakturMaguntia",serif; font-size:19px; letter-spacing:.4px; }
+  .bio a { color:#e0f1ff; text-decoration:none; font-size:15px; display:inline-block; margin-top:3px; }
+  .bio a::before { content:"🔗 "; font-size:13px; }
+
+  .pills { display:flex; gap:8px; padding:12px 16px 0; }
+  .pill { border:1px solid #363636; border-radius:999px; padding:7px 14px; font-size:14px; color:#f5f5f5; background:transparent; }
+  .pill b { font-weight:700; }
+  .pill .artist { color:#d8d8d8; }
+
+  .actions { display:flex; gap:8px; padding:14px 16px 0; }
+  .actions button { flex:1; background:#26292f; color:#fff; border:none; border-radius:10px;
+                    padding:9px 0; font-size:15px; font-weight:600; cursor:pointer; }
+  .actions .add-person { flex:0 0 46px; }
+
+  /* destaques */
+  .highlights { display:flex; gap:22px; padding:20px 16px 0; overflow-x:auto; scrollbar-width:none; }
+  .highlights::-webkit-scrollbar { display:none; }
+  .hl { text-align:center; flex:0 0 auto; }
+  .hl .circle { width:82px; height:82px; border-radius:50%; border:2px solid #363636;
+                display:flex; align-items:center; justify-content:center; background:#000; }
+  .hl .circle.inner { box-shadow:inset 0 0 0 5px #0b0e13; }
+  .hl .year { color:#e01b24; font-weight:800; font-size:21px; letter-spacing:1px;
+              text-shadow:0 0 8px rgba(224,27,36,.55); font-family:"Arial Black",Arial,sans-serif; }
+  .hl .plus-big { font-size:40px; font-weight:200; }
+  .hl p { margin-top:7px; font-size:13px; }
+
+  /* abas */
+  .tabs { display:flex; margin-top:18px; border-top:1px solid #1c1f24; }
+  .tabs div { flex:1; text-align:center; padding:11px 0; font-size:22px; color:#a8a8a8; }
+  .tabs .active { color:#fff; border-bottom:2px solid #fff; }
+
+  /* grade de fotos */
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:2px; }
+  .grid figure { aspect-ratio:3/4; background:#15181d; overflow:hidden; }
+  .grid img { width:100%; height:100%; object-fit:cover; display:block; }
+  .empty { grid-column:1/-1; text-align:center; color:#a8a8a8; padding:46px 30px; font-size:14px; line-height:1.6; }
+  .add-btn { display:block; margin:18px auto 0; background:#0095f6; color:#fff; border:none; border-radius:10px;
+             padding:10px 22px; font-size:15px; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="topbar">
+    <div class="plus">+</div>
+    <div class="user"><span class="lock">🔒</span> guilherme... <span class="chev">⌄</span> <span class="dot"></span> <span class="muse">M</span></div>
+    <div class="burger">☰</div>
+  </div>
+
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="note">A vibe do dia...</div>
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Foto de perfil">
+      <div class="avatar-plus">+</div>
+    </div>
+    <div class="info">
+      <div class="name">Guilherme Carvalho <span>he/him</span></div>
+      <div class="stats">
+        <div><b id="postCount">0</b><small>posts</small></div>
+        <div><b>838</b><small>seguidores</small></div>
+        <div><b>1.272</b><small>seguindo</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bio">
+    <div class="line">After a struggle comes a reward</div>
+    <a href="http://www.609radio.site/" target="_blank">www.609radio.site/</a>
+  </div>
+
+  <div class="pills">
+    <button class="pill">▷ <b>Time</b> <span class="artist">Pink Floyd</span></button>
+    <button class="pill">+ Adicionar</button>
+  </div>
+
+  <div class="actions">
+    <button>Editar perfil</button>
+    <button>Compartilhar perfil</button>
+    <button class="add-person">👤+</button>
+  </div>
+
+  <div class="highlights">
+    <div class="hl"><div class="circle"><span class="plus-big">+</span></div><p>Novo</p></div>
+    <div class="hl"><div class="circle inner"><span class="year">2026</span></div><p>dec 2026</p></div>
+    <div class="hl"><div class="circle inner"><span class="year">2026</span></div><p>nov 2026</p></div>
+    <div class="hl"><div class="circle inner"><span class="year">2026</span></div><p>oct 2026</p></div>
+  </div>
+
+  <div class="tabs">
+    <div class="active">▦</div><div>▷</div><div>⇄</div><div>👤</div>
+  </div>
+
+  <!-- GRADE DE FOTOS: coloque suas fotos na lista FOTOS no script abaixo,
+       ou clique no botão azul para adicionar do aparelho -->
+  <div class="grid" id="grid"></div>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <button class="add-btn" id="addBtn">+ Adicionar fotos</button>
+
+</div>
+
+<script>
+  // ===== SUAS FOTOS AQUI =====
+  // Coloque o caminho ou link de cada foto entre aspas, separado por vírgula.
+  // Exemplo: const FOTOS = ["foto1.jpg", "foto2.jpg", "https://..."];
+  const FOTOS = [
+  "fotos/pic1.jpg",
+  "fotos/pic2.jpg",
+  "fotos/pic3.jpg"
+  ];
+  // ============================
+
+  const grid = document.getElementById('grid');
+  const postCount = document.getElementById('postCount');
+  let total = 0;
+
+  function addPhoto(src) {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    fig.appendChild(img);
+    grid.appendChild(fig);
+    total++;
+    postCount.textContent = total;
+    const empty = grid.querySelector('.empty');
+    if (empty) empty.remove();
+  }
+
+  if (FOTOS.length === 0) {
+    grid.innerHTML = '<div class="empty">Nenhuma foto ainda.<br>Edite a lista FOTOS no código<br>ou clique no botão abaixo.</div>';
+  } else {
+    FOTOS.forEach(addPhoto);
+  }
+
+  const fileInput = document.getElementById('fileInput');
+  document.getElementById('addBtn').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    [...fileInput.files].forEach(file => addPhoto(URL.createObjectURL(file)));
+    fileInput.value = '';
+  });
+</script>
+</body>
+</html>
