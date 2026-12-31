@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM609 — Programação</title>
+<style>
+  :root{--bg:#050807;--panel:#0a0f0c;--line:#1c2b20;--green:#39ff7a;--dim:#7d9684;--text:#dff5e3;--amber:#ffc857;--red:#ff5c5c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Courier New",ui-monospace,monospace;padding:16px;max-width:860px;margin:0 auto}
+  header{border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:10px;margin-bottom:14px}
+  h1{color:var(--green);letter-spacing:3px;font-size:28px;text-shadow:0 0 14px rgba(57,255,122,.45)}
+  .sub{color:var(--dim);margin-top:6px;font-size:14px}
+  #agora{border:1px solid var(--green);border-radius:10px;padding:18px;background:linear-gradient(180deg,rgba(57,255,122,.08),transparent);margin-bottom:14px}
+  #agora .rotulo{color:var(--green);font-size:12px;letter-spacing:3px}
+  #tocando{font-size:21px;margin:8px 0 4px;line-height:1.35}
+  #proxima{color:var(--dim);font-size:14px}
+  .barra{height:8px;background:#122016;border-radius:99px;margin:14px 0 6px;overflow:hidden}
+  .barra>div{height:100%;background:var(--green);width:0%;transition:width 1s linear;box-shadow:0 0 10px var(--green)}
+  #tempos{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+  #relogio{color:var(--amber)}
+  .ferramentas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:8px;font-family:inherit;font-size:15px}
+  input:focus{outline:1px solid var(--green)}
+  button{background:var(--panel);border:1px solid var(--line);color:var(--green);padding:11px 16px;border-radius:8px;font-family:inherit;cursor:pointer;font-size:14px}
+  button:hover{border-color:var(--green)}
+  #horas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  #horas a{color:var(--dim);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:6px;font-size:13px}
+  #horas a:hover,#horas a.atual{color:#04150a;background:var(--green);border-color:var(--green);font-weight:bold}
+  section{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:var(--panel);overflow:hidden}
+  section.atual{border-color:var(--green)}
+  .cab{padding:13px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(57,255,122,.04);cursor:pointer}
+  .cab h2{font-size:16px;color:var(--green);letter-spacing:1px}
+  .cab span{color:var(--dim);font-size:13px}
+  .faixa{display:flex;gap:12px;padding:9px 16px;border-top:1px solid #101a12;font-size:14px;align-items:baseline}
+  .faixa .hora{color:var(--amber);white-space:nowrap}
+  .faixa .nome{flex:1;line-height:1.4}
+  .faixa .dur{color:var(--dim);white-space:nowrap;font-size:12px}
+  .faixa.passou{opacity:.38}
+  .faixa.tocando{background:rgba(57,255,122,.12);border-left:3px solid var(--green)}
+  .faixa.tocando .nome{color:var(--green);font-weight:bold}
+  .faixa.gap{color:var(--dim);font-style:italic}
+  .tag{font-size:10px;border:1px solid var(--line);color:var(--dim);padding:1px 6px;border-radius:99px;white-space:nowrap}
+  .tag.fita{color:var(--red);border-color:#4a1d1d}
+  footer{color:var(--dim);text-align:center;padding:22px 0;font-size:13px;line-height:1.7}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>RÁDIO FM609</h1>
+  <div class="sub">Programação completa · 24 horas · <span id="total"></span> faixas · até onde vai a toca do coelho</div>
+</header>
+
+<div id="agora">
+  <div class="rotulo">● NO AR AGORA · <span id="relogio"></span></div>
+  <div id="tocando">—</div>
+  <div id="proxima">—</div>
+  <div class="barra"><div id="progresso"></div></div>
+  <div id="tempos"><span id="decorrido"></span><span id="restante"></span></div>
+</div>
+
+<div class="ferramentas">
+  <input id="busca" type="search" placeholder="Buscar faixa ou artista... (ex.: Pink Floyd, fita, Kavinsky)">
+  <button id="btnAgora">Ir para agora</button>
+  <button id="btnFitas">Só as fitas</button>
+</div>
+
+<nav id="horas"></nav>
+<main id="grade"></main>
+<footer>FM609 · locutor da madrugada<br>A grade se repete todo dia, no seu horário local.</footer>
+
+<script>
+const playlist = [{"nome": "The Civil Wars - Dust To Dust", "h": 0, "m": 0, "s": 0}, {"nome": "The Midnight - Collateral", "h": 0, "m": 3, "s": 47}, {"nome": "Roxette - I Don't Wanna Get Hurt", "h": 0, "m": 10, "s": 17}, {"nome": "Duran Duran - Ordinary World", "h": 0, "m": 14, "s": 26}, {"nome": "M83 - Wait", "h": 0, "m": 19, "s": 7}, {"nome": "M83 - Reunion", "h": 0, "m": 24, "s": 44}, {"nome": "Tame Impala - Let It Happen", "h": 0, "m": 28, "s": 46}, {"nome": "OneRepublic - If I Lose Myself ft. Alesso", "h": 0, "m": 33, "s": 1}, {"nome": "Skrillex - Summit ft. Ellie Goulding", "h": 0, "m": 36, "s": 33}, {"nome": "X Ambassadors - Renegades", "h": 0, "m": 42, "s": 42}, {"nome": "Lola Young - Messy", "h": 0, "m": 45, "s": 55}, {"nome": "The Midnight - Memories", "h": 0, "m": 50, "s": 27}, {"nome": "Snow Patrol - Open Your Eyes", "h": 1, "m": 0, "s": 0}, {"nome": "Kavinsky - Pacific Coast Highway", "h": 1, "m": 5, "s": 43}, {"nome": "Queen - Under Pressure", "h": 1, "m": 12, "s": 2}, {"nome": "Billy Idol - Eyes Without A Face", "h": 1, "m": 16, "s": 2}, {"nome": "The Chainsmokers & Coldplay - Something Just Like This", "h": 1, "m": 20, "s": 56}, {"nome": "Simple Minds - Don't You (Forget About Me)", "h": 1, "m": 25, "s": 2}, {"nome": "Bonnie Tyler - Total Eclipse Of The Heart (Turn Around)", "h": 1, "m": 29, "s": 24}, {"nome": "Adele - Someone Like You", "h": 1, "m": 34, "s": 55}, {"nome": "Adele - Rolling In The Deep", "h": 1, "m": 39, "s": 38}, {"nome": "Kelly Clarkson - Because Of You", "h": 1, "m": 42, "s": 25}, {"nome": "Where Is My Mind? (The Pixies Piano Cover)", "h": 1, "m": 46, "s": 4}, {"nome": "BØRNS - Past Lives", "h": 2, "m": 0, "s": 0}, {"nome": "Mr.Kitty - After Dark", "h": 2, "m": 4, "s": 32}, {"nome": "Lana Del Rei - Summertime Sadness (sxade synthwave remix)", "h": 2, "m": 8, "s": 49}, {"nome": "Crystal Castles - KEROSENE", "h": 2, "m": 12, "s": 56}, {"nome": "VØJ x Narvent Memory Reboot (Slowed)", "h": 2, "m": 16, "s": 9}, {"nome": "Crystal Castles - TRANSGENDER", "h": 2, "m": 20, "s": 6}, {"nome": "Christina Perri - A Thousand Years", "h": 2, "m": 23, "s": 10}, {"nome": "The Kills - Siberian Nights (Strombo Sessions)", "h": 2, "m": 27, "s": 54}, {"nome": "James Bay - Let It Go", "h": 2, "m": 31, "s": 53}, {"nome": "Gotye - Somebody That I Used To Know (feat Kimbra)", "h": 2, "m": 36, "s": 2}, {"nome": "Yeah Yeah Yeahs - Spitting Off The Edge Of The World", "h": 2, "m": 40, "s": 5}, {"nome": "Lukas Graham - 7 Years", "h": 2, "m": 43, "s": 3}, {"nome": "Sam Smith - I'm Not The Only One", "h": 2, "m": 46, "s": 57}, {"nome": "Ed Sheeran - Thinking Out Loud", "h": 2, "m": 50, "s": 5}, {"nome": "Martin Garrix & Bebe Rexha - In The Name Of Love", "h": 2, "m": 54, "s": 54}, {"nome": "Charlie Puth - We Don't Talk Anymore (feat Selena Gomez)", "h": 2, "m": 58, "s": 13}, {"nome": "Kavinsky - Nightcall", "h": 3, "m": 0, "s": 0}, {"nome": "Kavinsky - Video Game", "h": 3, "m": 6, "s": 6}, {"nome": "Weathers - Feel Good", "h": 3, "m": 7, "s": 36}, {"nome": "Weathers - Problems", "h": 3, "m": 10, "s": 26}, {"nome": "Weathers - Shallow Water", "h": 3, "m": 13, "s": 46}, {"nome": "Weathers - Happy Pills Water", "h": 3, "m": 17, "s": 6}, {"nome": "Kavinsky - Odd Look (feat The Weeknd", "h": 3, "m": 20, "s": 27}, {"nome": "Modest Mouse - Ocean Breathes Salty", "h": 3, "m": 24, "s": 27}, {"nome": "Highly Suspect - Lydia", "h": 3, "m": 28, "s": 26}, {"nome": "The Script - Superheroes", "h": 3, "m": 32, "s": 30}, {"nome": "Laurie Anderson - O Superman", "h": 3, "m": 36, "s": 16}, {"nome": "Glasvegas - Everybody's Gotto Learn Sometime", "h": 3, "m": 44, "s": 42}, {"nome": "The Pale Emperor disc - Marilyn Manson - Odds Of Even", "h": 3, "m": 49, "s": 25}, {"nome": "Jacob's Piano - Interstellar Variations - No Time for Caution & Cornfield Chase", "h": 3, "m": 55, "s": 49}, {"nome": "Start The Show", "h": 4, "m": 0, "s": 0}, {"nome": "Aviso", "h": 4, "m": 0, "s": 17}, {"nome": "A Decisão Errada", "h": 4, "m": 1, "s": 1}, {"nome": "Incorporação", "h": 4, "m": 8, "s": 57}, {"nome": "Internato", "h": 4, "m": 17, "s": 53}, {"nome": "Plantão", "h": 4, "m": 28, "s": 53}, {"nome": "A Mensagem", "h": 4, "m": 42, "s": 12}, {"nome": "A Dor do Luto", "h": 5, "m": 0, "s": 0}, {"nome": "Bergmann", "h": 5, "m": 9, "s": 24}, {"nome": "Campo", "h": 5, "m": 11, "s": 24}, {"nome": "Cover de Azevedo", "h": 5, "m": 25, "s": 22}, {"nome": "Azevedo", "h": 5, "m": 26, "s": 33}, {"nome": "Seções", "h": 5, "m": 27, "s": 55}, {"nome": "Isaias", "h": 5, "m": 36, "s": 8}, {"nome": "A Alteração — Acidente", "h": 5, "m": 38, "s": 16}, {"nome": "A Alteração", "h": 5, "m": 38, "s": 50}, {"nome": "O 2º Quarto de Hora", "h": 6, "m": 0, "s": 0}, {"nome": "Capisani", "h": 6, "m": 15, "s": 3}, {"nome": "A Expulsão", "h": 6, "m": 16, "s": 3}, {"nome": "Soares", "h": 6, "m": 30, "s": 46}, {"nome": "A Sindicância", "h": 6, "m": 34, "s": 56}, {"nome": "Último Episódio da Temporada 1", "h": 6, "m": 56, "s": 4}, {"nome": "A Fita de Lemos", "h": 7, "m": 0, "s": 0}, {"nome": "Entrevista no Stok Center", "h": 7, "m": 8, "s": 34}, {"nome": "Policiais Corruptos", "h": 7, "m": 38, "s": 41}, {"nome": "Uma Ameaça para Thales", "h": 7, "m": 59, "s": 18}, {"nome": "The Weekend - The Hills", "h": 8, "m": 0, "s": 0}, {"nome": "Luis Fonsi - Despacito ft. Daddy Yankee", "h": 8, "m": 6, "s": 6}, {"nome": "Ed Sheeran - Shape Of You", "h": 8, "m": 9, "s": 53}, {"nome": "OneRepublic - Counting Stars", "h": 8, "m": 13, "s": 46}, {"nome": "Major Lazer ft Dj Snake - Lean On", "h": 8, "m": 17, "s": 59}, {"nome": "Twenty One Pilots - Stressed Out", "h": 8, "m": 20, "s": 58}, {"nome": "Shakira - Chantaje ft. Maluma", "h": 8, "m": 23, "s": 20}, {"nome": "Imagine Dragons - Believer", "h": 8, "m": 26, "s": 33}, {"nome": "Eminem - Without Me", "h": 8, "m": 29, "s": 55}, {"nome": "David Guetta - Titanium ft. Sia", "h": 8, "m": 34, "s": 43}, {"nome": "Nirvana - Smells Like Teen Spirit", "h": 8, "m": 38, "s": 48}, {"nome": "Arctic Monkeys - Do I Wanna Know?", "h": 8, "m": 43, "s": 26}, {"nome": "Mike Posner - I Took A Pill In Ibiza", "h": 8, "m": 47, "s": 48}, {"nome": "The Cranberries - Zombie", "h": 8, "m": 51, "s": 3}, {"nome": "Twenty One Pilots - Ride", "h": 8, "m": 56, "s": 9}, {"nome": "Avicci - Waiting For Love", "h": 9, "m": 0, "s": 0}, {"nome": "Tove Lo - Habits (Stay High) Hippie Sabotage Remix", "h": 9, "m": 3, "s": 34}, {"nome": "Imagine Dragons - Radioactive", "h": 9, "m": 7, "s": 52}, {"nome": "Bruno Mars - Locked Out Of Heaven", "h": 9, "m": 10, "s": 55}, {"nome": "Hajime - Miyagi & Эндшпиль feat. Рем Дигга - I Got Love (Official Video)", "h": 9, "m": 14, "s": 42}, {"nome": "Swedish House Mafia ft. John Martin - Don't You Worry Child", "h": 9, "m": 19, "s": 17}, {"nome": "Imagine Dragons - Whatever It Takes (Official Music Video)", "h": 9, "m": 24, "s": 42}, {"nome": "Eminem ft. Rihanna - The Monster (Explicit) [Official Video]", "h": 9, "m": 27, "s": 59}, {"nome": "Maroon 5 - Animals", "h": 9, "m": 32, "s": 10}, {"nome": "Kygo - Firestone ft. Conrad Sewell (Official Video)", "h": 9, "m": 35, "s": 56}, {"nome": "Robin Thicke - Blurred Lines ft. T.I., Pharrell", "h": 9, "m": 39, "s": 21}, {"nome": "Hozier - Take Me To Church", "h": 9, "m": 43, "s": 39}, {"nome": "The Neighbourhood - Sweater Weather (Official Video)", "h": 9, "m": 47, "s": 40}, {"nome": "Duke Dumont - Ocean Drive (Official Music Video)", "h": 9, "m": 51, "s": 39}, {"nome": "Calvin Harris - Blame ft. John Newman", "h": 9, "m": 55, "s": 7}, {"nome": "Robin Schulz - Sugar ft. Francesco Yates", "h": 9, "m": 58, "s": 31}, {"nome": "I Follow Rivers - Lykke Li", "h": 10, "m": 0, "s": 0}, {"nome": "Lil Waybe, Wiz Khalifa & Imagine Dragons, Logic Ty Dolla $ign ft. X Ambassadors - Sucker For Pain", "h": 10, "m": 6, "s": 56}, {"nome": "Kaleo - Way Down We Go", "h": 10, "m": 10, "s": 58}, {"nome": "Axwell Ingrosso - More Than You Know", "h": 10, "m": 14, "s": 32}, {"nome": "Spice Girls - Wannabe", "h": 10, "m": 17, "s": 52}, {"nome": "Mr. Probz - Waves", "h": 10, "m": 20, "s": 38}, {"nome": "G-Easy x Bebe Rexha - Me Myself & I", "h": 10, "m": 24, "s": 29}, {"nome": "#SELFIE - The Chainsmokers", "h": 10, "m": 28, "s": 37}, {"nome": "Vance Joy - Riptide", "h": 10, "m": 32, "s": 15}, {"nome": "Oasis - Wonderwall", "h": 10, "m": 35, "s": 34}, {"nome": "Imagine Dragons - Bad Liar", "h": 10, "m": 39, "s": 48}, {"nome": "Major Lazer - Light It Up", "h": 10, "m": 43, "s": 56}, {"nome": "Daft Punk - One More Time", "h": 10, "m": 46, "s": 41}, {"nome": "Kungs vs Cookin' on 3 Burners - This Girl", "h": 10, "m": 51, "s": 40}, {"nome": "Marshmello ft. Khalid - Silence", "h": 10, "m": 54, "s": 55}, {"nome": "Cartoon, Jéja - On & On ft. Daniel Levi", "h": 10, "m": 57, "s": 54}, {"nome": "AC/DC - Back In Black", "h": 11, "m": 0, "s": 0}, {"nome": "Creedence Clearwater Revival - Have You Ever Seen The Rain", "h": 11, "m": 5, "s": 35}, {"nome": "AC/DC - Highway To Hell", "h": 11, "m": 8, "s": 14}, {"nome": "Creedance Clearwater Ravival - Green River", "h": 11, "m": 11, "s": 41}, {"nome": "AC/DC - Thunderstruck", "h": 11, "m": 14, "s": 18}, {"nome": "Creedence Clearwater Revival - Fortunate Son", "h": 11, "m": 19, "s": 11}, {"nome": "AC/DC - You Shook Me All Night Long", "h": 11, "m": 21, "s": 26}, {"nome": "Creedence Clearwater Revival - Lookin' Out My Back Door", "h": 11, "m": 24, "s": 53}, {"nome": "The Cars - Just What I Needed (1978)", "h": 11, "m": 27, "s": 19}, {"nome": "The Outfield - Your Love", "h": 11, "m": 30, "s": 2}, {"nome": "The Cars - The Good Times Roll (1978)", "h": 11, "m": 34, "s": 6}, {"nome": "Don't Fear The Reaper - Blue Oyster Cult", "h": 11, "m": 37, "s": 51}, {"nome": "Guns N' Roses - Sweet Child O' Mine", "h": 11, "m": 42, "s": 45}, {"nome": "Jefferson Starship - White Rabbit (Winterland - Nov 8, 1975)", "h": 11, "m": 47, "s": 38}, {"nome": "Lynyrd Skynyrd - Sweet Home Alabama", "h": 11, "m": 54, "s": 22}, {"nome": "Kansas - Dust In The Wind", "h": 11, "m": 59, "s": 8}, {"nome": "Johann Debussy - Clair de Lune (Studio Version)", "h": 12, "m": 0, "s": 0}, {"nome": "Dance of the Sugar-Plum Fairy - Tchaikovsky  (O Quebra-Nozes)", "h": 12, "m": 7, "s": 27}, {"nome": "Eine Klein Nachtmusik - Mozart", "h": 12, "m": 10, "s": 9}, {"nome": "Ludwig van Beethoven - Tema - Moonlight Sonata： Adagio Sostenuto", "h": 12, "m": 15, "s": 51}, {"nome": "Antonio Vivaldi - Concerto Para Cordas - Concerto em Sol Maior - RV 151 ＂Alla Rustica＂", "h": 12, "m": 21, "s": 20}, {"nome": "Johann Sebastian - Bach - Brandenburg Concerto No. 3 In G Major", "h": 12, "m": 25, "s": 18}, {"nome": "Grieg： Peer Gynt Suite No. 1, Op. 46： I. Morning Mood", "h": 12, "m": 33, "s": 4}, {"nome": "Le carnaval des animaux： XIII. Le cygne (Arr. Hazell for Cello and Orchestra)", "h": 12, "m": 37, "s": 1}, {"nome": "Erik Satie - Tema - Gymnopédie No. 1", "h": 12, "m": 40, "s": 19}, {"nome": "Puccini - Madame Butterfly： Un bel di vedremo [HQ]", "h": 12, "m": 44, "s": 17}, {"nome": "TOSCA - Giacomo Puccini (1858-1925)", "h": 12, "m": 49, "s": 20}, {"nome": "Luciano Pavarotti - Pagliacci ⧸ Act 1 Recitar!... Vesti la giubba", "h": 12, "m": 52, "s": 26}, {"nome": "Luciano Pavarotti -  Una furtiva lagrima", "h": 12, "m": 56, "s": 34}, {"nome": "Pavarotti - Vesti La Giubba", "h": 13, "m": 0, "s": 0}, {"nome": "The Sounds - Rock N' Roll", "h": 13, "m": 5, "s": 15}, {"nome": "Eminem - Stan ft. Dido (Official Video - Dirty Version)", "h": 13, "m": 9, "s": 12}, {"nome": "There's someone walking behind you", "h": 13, "m": 17, "s": 27}, {"nome": "Isley Brothers - Shout", "h": 13, "m": 19, "s": 49}, {"nome": "Mac Miller - Self Care", "h": 13, "m": 24, "s": 29}, {"nome": "The Kills - Tape Song", "h": 13, "m": 30, "s": 17}, {"nome": "The Kills - Black Baloon", "h": 13, "m": 33, "s": 57}, {"nome": "July-1-2023 the buzzer", "h": 13, "m": 37, "s": 37}, {"nome": "1959 Depression Interview", "h": 13, "m": 39, "s": 19}, {"nome": "Vai Que Bate Um Vento -  Fiduma & Jeca e @rionegroesolimões  (O Country Vive)", "h": 13, "m": 48, "s": 1}, {"nome": "Charlotte Gainsbourg - Hey Joe", "h": 13, "m": 50, "s": 41}, {"nome": "Nicky Romero - Toulouse", "h": 13, "m": 55, "s": 34}, {"nome": "Melanie Martinez - Martinez", "h": 14, "m": 0, "s": 0}, {"nome": "Melanie Martinez - Mad Hatter", "h": 14, "m": 3, "s": 50}, {"nome": "Melanie Martinez - Cry Baby", "h": 14, "m": 7, "s": 2}, {"nome": "Moderat - Last Time", "h": 14, "m": 11, "s": 2}, {"nome": "Elton John - Rocket Man", "h": 14, "m": 14, "s": 24}, {"nome": "Nina Simone - Feeling Good", "h": 14, "m": 19, "s": 7}, {"nome": "Irma Thomas - Anyone Who Knows What Love Is (Will Understand)", "h": 14, "m": 22, "s": 4}, {"nome": "Okay Kaya - Damn, Gravity", "h": 14, "m": 25, "s": 7}, {"nome": "Martin Solveig & Dragonette - Hello", "h": 14, "m": 27, "s": 52}, {"nome": "DJ Snake, Lil Jon - Turn Down for What", "h": 14, "m": 31, "s": 25}, {"nome": "Santo & Johnny - Sleep walk [Original instrumental]", "h": 14, "m": 34, "s": 58}, {"nome": "The Doors - The End", "h": 14, "m": 37, "s": 17}, {"nome": "Radiohead - Exit Music (For A Film)", "h": 14, "m": 49, "s": 1}, {"nome": "massiveattack - Angel", "h": 14, "m": 53, "s": 25}, {"nome": "PORTISHEAD - ROADS HD", "h": 15, "m": 0, "s": 0}, {"nome": "Skeeter Davis - The End of The World  (1962)", "h": 15, "m": 5, "s": 7}, {"nome": "Gloria Gaynor - I Will Survive", "h": 15, "m": 7, "s": 48}, {"nome": "KMFDM - Son of a Gun", "h": 15, "m": 11, "s": 37}, {"nome": "Excessive Force - Blitzkrieg (Sturzkampf)", "h": 15, "m": 16, "s": 1}, {"nome": "MXRKXLO - RUN YOU MOUCH", "h": 15, "m": 19, "s": 32}, {"nome": "Kerosene but the best part is looped", "h": 15, "m": 21, "s": 33}, {"nome": "Warning ⚠️ - Mc Orsen", "h": 15, "m": 26, "s": 1}, {"nome": "Wilee - Night Drive", "h": 15, "m": 30, "s": 13}, {"nome": "KORDHELL - MURDER IN MY MIND", "h": 15, "m": 32, "s": 12}, {"nome": "INTERWORLD - METAMORPHOSIS", "h": 15, "m": 34, "s": 32}, {"nome": "XTC - Making Plans For Nigel", "h": 15, "m": 36, "s": 54}, {"nome": "Metallica - Fade To Black", "h": 15, "m": 40, "s": 9}, {"nome": "Chris Isaak - Wicked Game", "h": 15, "m": 47, "s": 7}, {"nome": "Missile - DOROTHY", "h": 15, "m": 51, "s": 53}, {"nome": "All the Pretty Girls- Kaleo", "h": 15, "m": 55, "s": 14}, {"nome": "Ludlow Expectations- Butch Walker", "h": 15, "m": 59, "s": 44}, {"nome": "Renato Russo - Boomerang", "h": 16, "m": 0, "s": 0}, {"nome": "Teufelslied", "h": 16, "m": 3, "s": 30}, {"nome": "David Bowie - Starman", "h": 16, "m": 6, "s": 13}, {"nome": "Linkin Park - Burn It Down", "h": 16, "m": 10, "s": 25}, {"nome": "Kamaitachi - Bob", "h": 16, "m": 14, "s": 15}, {"nome": "Dual Core - All The Things", "h": 16, "m": 18, "s": 27}, {"nome": "Linkin Park - One Step Closer", "h": 16, "m": 22, "s": 38}, {"nome": "Cliff Martinez - Are We Having A Party", "h": 17, "m": 0, "s": 0}, {"nome": "Lux Aeterna - REQUIEM FOR A DREAM", "h": 17, "m": 5, "s": 21}, {"nome": "Highly Suspect - I Am", "h": 17, "m": 9, "s": 12}, {"nome": "Highly Suspect - Alien Spaceship", "h": 17, "m": 12, "s": 43}, {"nome": "Mapei - Don't Wait", "h": 18, "m": 0, "s": 0}, {"nome": "Feist - My Moon My Man", "h": 18, "m": 3, "s": 35}, {"nome": "Katy Perry - This Is How We Do", "h": 18, "m": 7, "s": 16}, {"nome": "Katy Perry - Firework", "h": 18, "m": 10, "s": 48}, {"nome": "Jessie J - Bang Bang ft. Ariana Grande l, Nicki Minaj", "h": 18, "m": 14, "s": 41}, {"nome": "Katy Perry - Hot N Cold", "h": 18, "m": 19, "s": 3}, {"nome": "Zara Larsson - Lush Life", "h": 18, "m": 23, "s": 46}, {"nome": "Jessie J - Domino", "h": 18, "m": 27, "s": 7}, {"nome": "Carly Rae Jepsen - Call Me Maybe", "h": 18, "m": 31, "s": 1}, {"nome": "Justin Bieber - What Do You Mean?", "h": 18, "m": 34, "s": 20}, {"nome": "Lady Gaga - Just Dance", "h": 18, "m": 37, "s": 45}, {"nome": "Rihanna - Umbrella ft. Jay-Z", "h": 18, "m": 41, "s": 51}, {"nome": "Ke$ha - Tik Tok", "h": 18, "m": 46, "s": 5}, {"nome": "Clean Bandit - Symphony feat. Zara Larsson", "h": 18, "m": 49, "s": 40}, {"nome": "Rihanna - S&S", "h": 18, "m": 53, "s": 48}, {"nome": "Nicki Minaj - Starships", "h": 18, "m": 57, "s": 52}, {"nome": "Men At Work - Who Can It Be Now?", "h": 19, "m": 0, "s": 0}, {"nome": "Mental As Anything - Live It Up", "h": 19, "m": 3, "s": 27}, {"nome": "Bryan Adams - Run To You", "h": 19, "m": 6, "s": 51}, {"nome": "The Handsome Family - Far From Any Road", "h": 19, "m": 11, "s": 11}, {"nome": "Bryan Adams - Heaven", "h": 19, "m": 13, "s": 59}, {"nome": "Linkin Park - The Emptiness Machine", "h": 19, "m": 18, "s": 30}, {"nome": "Linkin Park - Over Each Other", "h": 19, "m": 21, "s": 50}, {"nome": "Pink Floyd - Time", "h": 19, "m": 24, "s": 17}, {"nome": "t.A.T.u. - All the Things She Said", "h": 19, "m": 31, "s": 13}, {"nome": "Belchior - Alucinação", "h": 19, "m": 34, "s": 47}, {"nome": "Erasmo Carlos - É Preciso Dar um Jeito, Meu Amigo (Carlos, Erasmo)", "h": 19, "m": 39, "s": 47}, {"nome": "Cazuza - O Tempo Não Pára", "h": 19, "m": 43, "s": 34}, {"nome": "Locutor — Programação", "h": 20, "m": 0, "s": 0}, {"nome": "Murcof — Reflejo", "h": 20, "m": 0, "s": 20}, {"nome": "Massiveattack — Red Light Means Go", "h": 20, "m": 9, "s": 26}, {"nome": "Max Richter — Organum", "h": 20, "m": 11, "s": 30}, {"nome": "ABBA — I Have A Dream", "h": 20, "m": 14, "s": 43}, {"nome": "N.E.R.D — Lapdance ft Lee Harvey, Vita", "h": 20, "m": 19, "s": 19}, {"nome": "Jessica Brown Findlay — Anyone Who Knows What Love Is", "h": 20, "m": 22, "s": 50}, {"nome": "Bing Abi by Stephen McKeon", "h": 20, "m": 26, "s": 52}, {"nome": "15 Million Merits — Stephen McKeon", "h": 20, "m": 33, "s": 33}, {"nome": "Messa da Requiem Dies Irae by Londom Philharmonic", "h": 20, "m": 38, "s": 51}, {"nome": "The Entire History Of You — Stuart Earl", "h": 20, "m": 41, "s": 9}, {"nome": "Yvonne Elliman — If I Can't Have You", "h": 20, "m": 44, "s": 18}, {"nome": "Heatwave — Boogie Nights", "h": 20, "m": 47, "s": 14}, {"nome": "Bee Gees — How Deep Is Your Love", "h": 20, "m": 52, "s": 17}, {"nome": "Jump — Vince Pope", "h": 20, "m": 56, "s": 23}, {"nome": "Alone — Vince Pope", "h": 20, "m": 58, "s": 50}, {"nome": "A New Home — Vince Pope", "h": 21, "m": 0, "s": 19}, {"nome": "Farmer Boy — Vince Pope", "h": 21, "m": 1, "s": 15}, {"nome": "Break My Heart — Vince Pope", "h": 21, "m": 2, "s": 16}, {"nome": "Starting Over — Vince Pope", "h": 21, "m": 3, "s": 6}, {"nome": "I Need You — Vince Pope", "h": 21, "m": 4, "s": 12}, {"nome": "Jon Opstad — Waking Up", "h": 21, "m": 6, "s": 40}, {"nome": "Jon Opstad — Masked Gunman", "h": 21, "m": 8, "s": 44}, {"nome": "Jon Opstad — I Saw It", "h": 21, "m": 15, "s": 6}, {"nome": "Jon Opstad — What's Your Problem?", "h": 21, "m": 16, "s": 52}, {"nome": "The Orb - A Huge Ever Growing Pulsating Brain That Rules From The Center Of The Ultraworld", "h": 21, "m": 17, "s": 58}, {"nome": "Amyl and The Sniffers - Starfire 500", "h": 21, "m": 26, "s": 9}, {"nome": "BIG SPECIAL - SHITHOUSE", "h": 21, "m": 29, "s": 45}, {"nome": "Ernitine Stoop - Suite Bergamesque, L. 75： III. Clair de lune (Transcr. V. Coeur)", "h": 21, "m": 34, "s": 38}, {"nome": "The Void", "h": 21, "m": 40, "s": 8}, {"nome": "Netflix Music - Ill be Yours Forevermore", "h": 21, "m": 44, "s": 7}, {"nome": "ч-Ziq", "h": 21, "m": 51, "s": 30}, {"nome": "Autechre - Eutow", "h": 21, "m": 56, "s": 7}, {"nome": "Hannah Baker Fita 1 Lado A", "h": 22, "m": 0, "s": 22}, {"nome": "Hannah Baker Fita 1 Lado B", "h": 22, "m": 4, "s": 25}, {"nome": "Hannah Baker Fita 2 Lado A", "h": 22, "m": 8, "s": 31}, {"nome": "Hannah Baker Fita 2 Lado B", "h": 22, "m": 11, "s": 9}, {"nome": "Hannah Baker Fita 3 Lado A", "h": 22, "m": 14, "s": 18}, {"nome": "Hannah Baker Fita 3 Lado B", "h": 22, "m": 15, "s": 27}, {"nome": "Hannah Baker Fita 4 Lado A", "h": 22, "m": 18, "s": 16}, {"nome": "Hannah Baker Fita 4 Lado B", "h": 22, "m": 23, "s": 30}, {"nome": "Hannah Baker Fita 5 Lado A", "h": 22, "m": 25, "s": 46}, {"nome": "Hannah Baker Fita 5 Lado B", "h": 22, "m": 29, "s": 41}, {"nome": "Poema de Hannah Baker", "h": 22, "m": 31, "s": 22}, {"nome": "Hannah Baker Fita 6 Lado A", "h": 22, "m": 33, "s": 41}, {"nome": "Hannah Baker Fita 6 Lado B", "h": 22, "m": 36, "s": 31}, {"nome": "Dead Hannah Baker Speaks", "h": 22, "m": 40, "s": 9}, {"nome": "Hannah Baker Fita 7 Lado A", "h": 22, "m": 42, "s": 24}, {"nome": "Hannah Baker Suicide", "h": 22, "m": 44, "s": 1}, {"nome": "Surto de Clay", "h": 22, "m": 45, "s": 0}, {"nome": "Hannah Baker edit", "h": 22, "m": 47, "s": 21}, {"nome": "The Night We Met - Lord Huron", "h": 22, "m": 51, "s": 42}, {"nome": "The Killing Moon - Echo & The Bunnyman", "h": 22, "m": 54, "s": 58}, {"nome": "Downtown - Petula Clark", "h": 23, "m": 0, "s": 0}, {"nome": "Cults - Bad Things", "h": 23, "m": 3, "s": 10}, {"nome": "Laura Branigan — Self Control", "h": 23, "m": 6, "s": 50}, {"nome": "Leningrad — Voyage", "h": 23, "m": 11, "s": 55}, {"nome": "Hungria — Zorro do Asfalto", "h": 23, "m": 15, "s": 35}, {"nome": "Tonight You Belong To Me", "h": 23, "m": 19, "s": 8}, {"nome": "The Future Sound of London - We Have Explosive", "h": 23, "m": 21, "s": 2}, {"nome": "The Stone Roses - Fools Gold", "h": 23, "m": 27, "s": 23}, {"nome": "Daniel Pemberton - USS Callister： The Next Adventures", "h": 23, "m": 31, "s": 39}, {"nome": "Scanners - Baby Blue", "h": 23, "m": 34, "s": 20}, {"nome": "Working For The Company - Graveyard Lovers", "h": 23, "m": 38, "s": 48}, {"nome": "I Don't Want To Set The World On Fire - The Ink Spots", "h": 23, "m": 43, "s": 25}, {"nome": "Cry - Cigarettes After Sex", "h": 23, "m": 46, "s": 29}, {"nome": "BK’ part. Evinha (prod. Kolo) - Cacos De Vidro (sample： Esperar pra ver) - (Visualizer)", "h": 23, "m": 50, "s": 43}, {"nome": "Brenn! - 4Runner", "h": 23, "m": 53, "s": 13}, {"nome": "Rio Romeo - Nothing's New", "h": 23, "m": 57, "s": 24}];
+const blocos = {
+ 0:"Madrugada synth",1:"Corações partidos",2:"After dark",3:"Nightcall",
+ 4:"A História de um Recruta — fitas",5:"A História de um Recruta — fitas",
+ 6:"A História de um Recruta — fitas",7:"A História de um Recruta — fitas",
+ 8:"Hits da manhã",9:"Hits da manhã",10:"Hits da manhã",11:"Rock clássico",
+ 12:"Clássica & ópera",13:"Arquivo aberto",14:"Tarde estranha",15:"Dark / phonk",
+ 16:"Fim de tarde",17:"Trilhas",18:"Pop",19:"Entardecer",20:"Trilhas — Black Mirror",
+ 21:"Ambient / experimental",22:"Fitas da Hannah Baker",23:"Encerramento"
+};
+const seg = t => t.h*3600 + t.m*60 + t.s;
+const fmt = s => String(Math.floor(s/3600)%24).padStart(2,"0")+":"+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const fmtDur = s => s>=3600 ? Math.floor(s/3600)+"h"+String(Math.floor(s%3600/60)).padStart(2,"0") : Math.floor(s/60)+"min"+String(s%60).padStart(2,"0")+"s";
+playlist.sort((a,b)=>seg(a)-seg(b));
+playlist.forEach((t,i)=>{
+  const prox = playlist[(i+1)%playlist.length];
+  let d = seg(prox)-seg(t); if(d<=0) d+=86400;
+  t.dur=d; t.fita = (t.h>=4&&t.h<8)||t.h===22;
+});
+document.getElementById("total").textContent = playlist.length;
+
+const grade=document.getElementById("grade"), nav=document.getElementById("horas");
+for(let h=0;h<24;h++){
+  const faixas=playlist.filter(t=>t.h===h);
+  const a=document.createElement("a"); a.href="#h"+h; a.textContent=String(h).padStart(2,"0")+"h"; a.id="nav"+h; nav.appendChild(a);
+  const sec=document.createElement("section"); sec.id="h"+h;
+  sec.innerHTML=`<div class="cab"><h2>${String(h).padStart(2,"0")}h — ${blocos[h]}</h2><span>${faixas.length} faixas</span></div>`;
+  faixas.forEach(t=>{
+    const div=document.createElement("div"); div.className="faixa"; div.dataset.nome=t.nome.toLowerCase(); div.dataset.fita=t.fita?"1":"";
+    div.dataset.inicio=seg(t);
+    div.innerHTML=`<span class="hora">${fmt(seg(t))}</span><span class="nome">${t.nome}</span>${t.fita?'<span class="tag fita">FITA</span>':''}<span class="dur">${fmtDur(t.dur)}</span>`;
+    sec.appendChild(div);
+    if(t.dur>1500){ // buraco na grade maior que 25min
+      const gap=document.createElement("div"); gap.className="faixa gap"; gap.dataset.nome="silêncio intervalo";
+      gap.innerHTML=`<span class="hora">depois</span><span class="nome">— intervalo sem faixa programada até a próxima —</span><span class="dur">${fmtDur(t.dur)}</span>`;
+      sec.appendChild(gap);
+    }
+  });
+  grade.appendChild(sec);
+}
+
+function atualizar(){
+  const agora=new Date();
+  const s=agora.getHours()*3600+agora.getMinutes()*60+agora.getSeconds();
+  document.getElementById("relogio").textContent=fmt(s);
+  let idx=playlist.length-1;
+  for(let i=0;i<playlist.length;i++){ if(seg(playlist[i])<=s) idx=i; }
+  const atual=playlist[idx], prox=playlist[(idx+1)%playlist.length];
+  let decorrido=s-seg(atual); if(decorrido<0) decorrido+=86400;
+  const restante=atual.dur-decorrido;
+  document.getElementById("tocando").textContent=atual.nome;
+  document.getElementById("proxima").textContent="A seguir, às "+fmt(seg(prox))+": "+prox.nome;
+  document.getElementById("progresso").style.width=Math.min(100,decorrido/atual.dur*100)+"%";
+  document.getElementById("decorrido").textContent=fmtDur(decorrido)+" tocados";
+  document.getElementById("restante").textContent="faltam "+fmtDur(restante);
+  document.querySelectorAll(".faixa[data-inicio]").forEach(el=>{
+    const ini=+el.dataset.inicio;
+    el.classList.toggle("tocando", ini===seg(atual));
+    el.classList.toggle("passou", ini<s && ini!==seg(atual));
+  });
+  document.querySelectorAll("section").forEach(sec=>sec.classList.toggle("atual", sec.id==="h"+atual.h));
+  document.querySelectorAll("#horas a").forEach(a=>a.classList.toggle("atual", a.id==="nav"+atual.h));
+  return atual;
+}
+let atual=atualizar(); setInterval(()=>atual=atualizar(),1000);
+
+document.getElementById("btnAgora").onclick=()=>{
+  document.querySelector(".faixa.tocando")?.scrollIntoView({behavior:"smooth",block:"center"});
+};
+const busca=document.getElementById("busca");
+let soFitas=false;
+function filtrar(){
+  const q=busca.value.trim().toLowerCase();
+  document.querySelectorAll("section").forEach(sec=>{
+    let visiveis=0;
+    sec.querySelectorAll(".faixa").forEach(el=>{
+      const ok=(!q||el.dataset.nome.includes(q)) && (!soFitas||el.dataset.fita==="1");
+      el.classList.toggle("oculto",!ok); if(ok)visiveis++;
+    });
+    sec.classList.toggle("oculto",visiveis===0);
+  });
+}
+busca.addEventListener("input",filtrar);
+document.getElementById("btnFitas").onclick=e=>{
+  soFitas=!soFitas; e.target.textContent=soFitas?"Mostrar tudo":"Só as fitas"; filtrar();
+};
+document.querySelectorAll(".cab").forEach(cab=>cab.onclick=()=>{
+  cab.parentElement.querySelectorAll(".faixa").forEach(el=>el.classList.toggle("oculto"));
+});
+</script>
+</body>
+</html>
